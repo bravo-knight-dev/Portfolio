@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Velvet Mane - Luxury Hair Atelier | Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;background:#FFF8F0;color:#3A1A2A;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.topbar{background:#4B0F2E;color:#F8C8D8;text-align:center;padding:10px;font-size:11px;letter-spacing:2px;font-weight:600}
+.topbar b{color:#E8C47A}
+.nav{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;background:#FFF8F0;position:sticky;top:0;z-index:99;border-bottom:1px solid #F5E1E8;gap:12px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:#4B0F2E;line-height:0.9;overflow:hidden}
+.logo span{background:linear-gradient(90deg,#4B0F2E 20%,#C6A15B 40%,#FFD700 50%,#C6A15B 60%,#4B0F2E 80%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shineLogo 3.5s linear infinite}
+@keyframes shineLogo{to{background-position:200% center}}
+.logo i{font-weight:500;color:#C6A15B;font-size:16px;display:block;letter-spacing:4px;font-style:italic;-webkit-text-fill-color:#C6A15B}
+.nav-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#4B0F2E;font-size:12px;font-weight:700;letter-spacing:1px;padding:10px 16px;border-radius:30px;border:1px solid transparent}
+.nav-links a:hover{border-color:#C6A15B}
+.nav-links a.book{background:#4B0F2E;color:#fff;padding:11px 20px}
+.hero{display:flex;flex-wrap:wrap;min-height:600px}
+.hero-left{flex:1;min-width:320px;padding:60px 36px;background:#FFF8F0;display:flex;flex-direction:column;justify-content:center}
+.hero-left small{letter-spacing:3px;font-size:11px;font-weight:700;color:#C6A15B}
+.hero-left h1{font-size:66px;line-height:0.92;margin:14px 0;color:#4B0F2E;font-weight:900}
+.hero-left h1 em{font-style:italic;color:#D46A8A;font-weight:500}
+.hero-left p{color:#7A5A6A;line-height:1.8;font-size:15px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;background:#4B0F2E;color:#fff;padding:16px 26px;border-radius:30px;font-weight:700;text-decoration:none;font-size:14px;min-width:190px}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;border:1px solid #4B0F2E;color:#4B0F2E;padding:16px 26px;border-radius:30px;font-weight:700;text-decoration:none;font-size:14px;min-width:190px}
+.hero-right{flex:1;min-width:320px;position:relative;background:url(https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1000&q=80) center top/cover;min-height:540px;border-radius:0 0 0 120px;overflow:hidden}
+.hero-right:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(75,15,46,0.08),rgba(75,15,46,0.48))}
+.hero-badge{position:absolute;bottom:24px;left:24px;z-index:2;background:#fff;padding:16px 20px;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,0.25);max-width:260px}
+.hero-badge b{color:#4B0F2E;font-family:'Playfair Display',serif;font-size:18px}
+.hero-badge p{margin:4px 0 0;font-size:12px;color:#7A5A6A}
+.pill{display:inline-block;background:#F8C8D8;color:#4B0F2E;font-weight:700;font-size:11px;letter-spacing:2px;padding:8px 14px;border-radius:20px}
+.divider{background:#4B0F2E;color:#F8C8D8;text-align:center;padding:16px 12px;font-family:'Playfair Display',serif;font-size:19px;font-style:italic;letter-spacing:3px}
+.divider span{color:#E8C47A;padding:0 10px}
+.section{padding:70px 20px;max-width:1100px;margin:auto}
+.section-title{text-align:center}
+.section-title small{letter-spacing:3px;color:#C6A15B;font-weight:700;font-size:11px}
+.section-title h2{font-size:44px;margin:8px 0;color:#4B0F2E;line-height:1;position:relative;padding-bottom:16px}
+.section-title h2:after{content:"";position:absolute;left:50%;bottom:0;width:110px;height:3px;background:linear-gradient(90deg,#C6A15B,#FFD700,#FFF8C0,#FFD700,#C6A15B);background-size:200% auto;transform:translateX(-50%);animation:goldFlow 2.5s linear infinite}
+@keyframes goldFlow{to{background-position:200% center}}
+.section-title p{color:#7A5A6A;max-width:600px;margin:16px auto 0;line-height:1.7}
+.menu{max-width:820px;margin:30px auto 0}
+.menu-row{padding:0;cursor:pointer;background:#fff;border-radius:16px;margin-bottom:12px;overflow:hidden;border:1px solid #F5E1E8}
+.menu-head{display:flex;align-items:baseline;gap:12px;padding:20px;flex-wrap:wrap}
+.menu-head h3{margin:0;font-size:21px;color:#4B0F2E;line-height:1.2}
+.menu-head .dots{flex:1;min-width:20px;border-bottom:1px dashed #C6A15B;transform:translateY(-4px)}
+.menu-head .price{font-family:'Playfair Display',serif;font-weight:900;color:#4B0F2E;font-size:19px;white-space:nowrap}
+.menu-head p{margin:4px 0 0;color:#7A5A6A;font-size:13px;line-height:1.6;width:100%}
+.tag{background:#F8C8D8;color:#4B0F2E;font-size:10px;font-weight:700;letter-spacing:1px;padding:5px 9px;border-radius:10px;margin-left:8px;display:inline-block;animation:lovePulse 1.8s ease-in-out infinite}
+@keyframes lovePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08);box-shadow:0 0 14px #FFD700}}
+.menu-detail{max-height:0;overflow:hidden;transition:max-height 0.7s ease}
+.menu-detail.open{max-height:560px}
+.menu-detail-inner{margin:0 20px 20px 20px;border-radius:16px;overflow:hidden;position:relative;background-size:cover;background-position:center 25%;min-height:240px;display:flex;align-items:flex-end}
+.menu-detail-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1),rgba(42,10,30,0.92))}
+.menu-detail-text{position:relative;z-index:2;padding:20px;color:#fff}
+.menu-detail-text b{font-family:'Playfair Display',serif;font-size:18px}
+.menu-detail-text p{margin:6px 0;color:#F5E1E8;font-size:13px;line-height:1.6}
+.menu-detail-text i{color:#E8C47A;font-size:13px}
+.lookbook{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 20px}
+.look-card{width:260px;height:360px;flex-shrink:0;border-radius:22px;overflow:hidden;position:relative;cursor:pointer}
+.look-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(42,10,30,0.88))}
+.look-card img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 0.6s ease}
+.look-card:hover img{transform:scale(1.08)}
+.look-text{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:18px;color:#fff}
+.look-text small{letter-spacing:2px;font-size:10px;color:#E8C47A;font-weight:700}
+.look-text b{font-family:'Playfair Display',serif;font-size:22px;display:block;position:relative;padding-bottom:8px}
+.look-text b:after{content:"";position:absolute;left:0;bottom:0;width:50px;height:2px;background:linear-gradient(90deg,#C6A15B,#FFD700,#FFF8C0,#FFD700,#C6A15B);background-size:200% auto;animation:goldFlow 2s linear infinite}
+.look-text p{font-size:12px;color:#F5E1E8;margin:8px 0 0;line-height:1.5}
+.club{position:relative;overflow:hidden;border-radius:30px;padding:44px 28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background-image:linear-gradient(90deg,rgba(75,15,46,0.92),rgba(75,15,46,0.75)),url(https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=1000&q=80);background-size:cover;background-position:center;color:#fff;border:1px solid #E8C47A;animation:clubGlow 2.8s ease-in-out infinite}
+@keyframes clubGlow{0%,100%{box-shadow:0 0 18px rgba(198,161,91,0.25)}50%{box-shadow:0 0 38px rgba(255,215,0,0.55)}}
+.club:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);animation:clubShine 3.5s ease-in-out infinite}
+@keyframes clubShine{0%{left:-80%}60%,100%{left:130%}}
+.club h2{font-size:36px;margin:0;line-height:1.05;position:relative;z-index:2}
+.club p{line-height:1.7;max-width:520px;position:relative;z-index:2;color:#F5E1E8}
+
+/* FIXED & UPGRADED BEFORE/AFTER SLIDER */
+.ba-wrap{max-width:720px;margin:28px auto 0;background:#fff;border-radius:24px;overflow:hidden;border:2px solid #F5E1E8;box-shadow:0 15px 35px rgba(75,15,46,0.12)}
+.ba-box{position:relative;width:100%;height:440px;overflow:hidden;user-select:none;cursor:ew-resize;touch-action:none}
+.ba-after{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1000&q=80) center 20%/cover}
+.ba-before{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?auto=format&fit=crop&w=1000&q=80) center 20%/cover;filter:saturate(0.75) contrast(0.95);clip-path:inset(0 50% 0 0)}
+.ba-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#FFD700;z-index:4;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,0.5)}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#4B0F2E;border:3px solid #FFD700;color:#FFD700;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+.ba-label{position:absolute;top:14px;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;z-index:3;background:#fff;color:#4B0F2E;box-shadow:0 4px 12px rgba(0,0,0,0.15);pointer-events:none}
+.ba-controls{padding:14px 20px;background:#FFF8F0;display:flex;align-items:center;gap:12px}
+.ba-controls span{font-size:11px;font-weight:700;color:#4B0F2E;letter-spacing:1px;white-space:nowrap}
+.ba-range{width:100%;margin:0;cursor:pointer;accent-color:#4B0F2E;height:6px}
+
+.shop-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+.shop-card{width:250px;background:#fff;border:1px solid #F5E1E8;border-radius:20px;overflow:hidden;text-align:center}
+.shop-card img{width:100%;height:190px;object-fit:cover;object-position:center top}
+.shop-card h3{margin:12px 0 4px;font-size:19px;color:#4B0F2E}
+.shop-card p{color:#7A5A6A;font-size:13px;padding:0 14px;line-height:1.6;margin:0}
+.shop-card .price{color:#C6A15B;font-weight:900;font-size:18px;margin:10px 0}
+.shop-btn{display:block;margin:0 14px 14px;background:#4B0F2E;color:#fff;padding:12px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px}
+.gift-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+.gift-card{width:290px;border-radius:24px;padding:28px;text-align:center;color:#fff;position:relative;overflow:hidden;border:2px solid #FFD700;box-shadow:0 15px 35px rgba(0,0,0,0.25)}
+.gift-card:before{content:"✦";position:absolute;top:10px;right:14px;font-size:22px;color:#FFD700}
+.gift-card:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-20deg);animation:giftShine 3s ease-in-out infinite}
+@keyframes giftShine{0%{left:-80%}60%,100%{left:130%}}
+.gift-card h3{font-size:24px;margin:0;font-family:'Playfair Display',serif}
+.gift-card .gift-amount{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;margin:8px 0;line-height:1}
+.gift-card p{font-size:13px;line-height:1.6;opacity:0.95}
+.gift-card a{display:inline-block;background:#fff;color:#4B0F2E;padding:12px 22px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:10px;font-size:13px;position:relative;z-index:2}
+.vip-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+.vip-card{width:340px;border-radius:28px;padding:32px 28px;text-align:center;color:#fff;position:relative;overflow:hidden;border:2px solid #FFD700;box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.vip-card:before{content:"👑";position:absolute;top:12px;right:16px;font-size:26px}
+.vip-card:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);animation:giftShine 3.5s ease-in-out infinite}
+.vip-card h3{font-size:28px;margin:0}
+.vip-card .vip-price{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;margin:10px 0;line-height:1}
+.vip-card ul{list-style:none;padding:0;text-align:left;font-size:14px;line-height:2.1}
+.vip-card a{display:inline-block;background:#FFD700;color:#2A0A1E;padding:14px 24px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:10px;position:relative;z-index:2}
+.hours-box{max-width:760px;margin:28px auto 0;background:linear-gradient(135deg,#2A0A1E,#4B0F2E);color:#fff;border-radius:28px;padding:32px 28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;border:2px solid #FFD700;box-shadow:0 0 35px rgba(255,215,0,0.35);animation:clubGlow 3s ease-in-out infinite;position:relative;overflow:hidden}
+.hours-box:after{content:"✦";position:absolute;right:18px;top:10px;color:#FFD700;font-size:28px;opacity:0.6}
+.dot{display:inline-block;width:11px;height:11px;background:#25D366;border-radius:50%;animation:dotPulse 1.5s infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+.testi-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+.testi{width:320px;background:#fff;border:1px solid #F5E1E8;border-radius:20px;padding:24px}
+.testi b{color:#4B0F2E;font-family:'Playfair Display',serif;font-size:18px}
+.testi p{color:#7A5A6A;line-height:1.7;font-size:14px}
+.stars{color:#C6A15B;letter-spacing:2px}
+.booking-wrap{max-width:680px;margin:auto;background:#fff;border:1px solid #C6A15B;border-radius:30px;padding:32px 26px;box-shadow:0 0 0 4px #FFF8F0,0 0 30px rgba(198,161,91,0.35);text-align:center;animation:glowBox 2.5s ease-in-out infinite}
+@keyframes glowBox{0%,100%{box-shadow:0 0 0 4px #FFF8F0,0 0 18px rgba(198,161,91,0.25)}50%{box-shadow:0 0 0 4px #FFF8F0,0 0 35px rgba(198,161,91,0.55)}}
+.booking-wrap h2{font-size:36px;margin:0;color:#4B0F2E;position:relative;padding-bottom:14px}
+.booking-wrap h2:after{content:"";position:absolute;left:50%;bottom:0;width:110px;height:3px;background:linear-gradient(90deg,#C6A15B,#FFD700,#FFF8C0,#FFD700,#C6A15B);background-size:200% auto;transform:translateX(-50%);animation:goldFlow 2.5s linear infinite}
+.booking-wrap p{color:#7A5A6A;line-height:1.7}
+.booking-wrap input,.booking-wrap select{width:100%;padding:15px;margin:8px 0;border:1px solid #E8CFCF;border-radius:14px;font-family:'Poppins',sans-serif;font-weight:600;color:#3A1A2A;background:#FFF8F0}
+.step{display:flex;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.step span{background:linear-gradient(90deg,#4B0F2E,#7A2A4A);color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:0.5px;box-shadow:0 8px 20px rgba(75,15,46,0.25);animation:stepDeluxe 2.2s ease-in-out infinite}
+.step span:nth-child(2){animation-delay:0.35s;background:linear-gradient(90deg,#C6A15B,#FFD700);color:#2A0A1E}
+.step span:nth-child(3){animation-delay:0.7s;background:linear-gradient(90deg,#25D366,#1DA851)}
+@keyframes stepDeluxe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 25px rgba(75,15,46,0.35)}}
+.wa-btn{display:block;background:#25D366;color:#fff;padding:16px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:12px}
+.footer{background:#2A0A1E;color:#F8C8D8;text-align:center;padding:36px 16px;font-size:12px;line-height:1.9;letter-spacing:1px}
+.footer b{color:#fff;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:2px}
+.bottom-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="topbar">DEMO PROJECT BY BRAVO KNIGHT • <b>NOT A REAL SALON</b> • FAKE NUMBER FOR DEMO ONLY</div>
+<div class="nav">
+<div class="logo"><span>Velvet Mane</span><i>LUXURY HAIR ATELIER</i></div>
+<div class="nav-links">
+<a href="#menu">STYLES</a>
+<a href="#menu">PRICE MENU</a>
+<a href="#lookbook">LOOKBOOK</a>
+<a href="#shop">SHOP</a>
+<a href="#booking" class="book">BOOK NOW</a>
+</div>
+</div>
+<div class="hero">
+<div class="hero-left">
+<span class="pill">✦ DEMO • LUXURY HAIR ATELIER • IBADAN (DEMO)</span>
+<h1>Where Beauty<br><em>Becomes</em><br>Legacy.</h1>
+<p>Velvet Mane is not an ordinary salon. It is a soft, royal experience. Silk installs, neat braids, luxury wigs, and calm treatment — created for women who love to look expensive.</p>
+<div class="hero-btns">
+<a class="btn-main" href="#booking">Book Your Chair →</a>
+<a class="btn-ghost" href="#menu">See Price Menu</a>
+</div>
+<p style="font-size:12px;margin-top:18px;color:#C6A15B;font-weight:700">DEMO WEBSITE • DESIGNED BY BRAVO KNIGHT • NO REAL BOOKING</p>
+</div>
+<div class="hero-right">
+<div class="hero-badge">
+<b>Velvet Club — $65 / Month</b>
+<p>20% off all styles, plus a complimentary treatment every month. Demonstration membership.</p>
+</div>
+</div>
+</div>
+<div class="divider">LUXURY <span>✦</span> BEAUTY <span>✦</span> ROYALTY</div>
+<div class="section" id="menu">
+<div class="section-title">
+<small>THE PRICE MENU</small>
+<h2>Choose Your Signature Style</h2>
+<p>Tap any style to preview the look. All prices shown are demonstration prices.</p>
+</div>
+<div class="menu">
+<div class="menu-row" onclick="toggleMenu(this)">
+<div class="menu-head"><h3>Silk Install <span class="tag">✦ MOST LOVED</span></h3><div class="dots"></div><div class="price">$120</div><p>Wash, treatment, install, melt and styling. A soft, silky finish.</p></div>
+<div class="menu-detail"><div class="menu-detail-inner" style="background-image:url(https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&w=900&q=80)"><div class="menu-detail-text"><b>What Is Silk Install?</b><p>A flawless sew-in where the hair melts into the scalp like silk. No bumps, no stress. Only a soft, natural and royal finish.</p><i>"Elegance is the only beauty that never fades." — Audrey Hepburn</i></div></div></div>
+</div>
+<div class="menu-row" onclick="toggleMenu(this)">
+<div class="menu-head"><h3>Knotless Braids</h3><div class="dots"></div><div class="price">$80</div><p>Neat, lightweight and painless. Available in any length and colour.</p></div>
+<div class="menu-detail"><div class="menu-detail-inner" style="background-image:url(https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=900&q=80)"><div class="menu-detail-text"><b>What Are Knotless Braids?</b><p>Braids that begin softly from the root, with no pain and no tension. Light on the head, neat from root to tip, and long-lasting.</p><i>"Beauty begins the moment you decide to be yourself." — Coco Chanel</i></div></div></div>
+</div>
+<div class="menu-row" onclick="toggleMenu(this)">
+<div class="menu-head"><h3>Luxury Wig Revamp</h3><div class="dots"></div><div class="price">$55</div><p>Wig laundry, deep treatment, colouring and restyling.</p></div>
+<div class="menu-detail"><div class="menu-detail-inner" style="background-image:url(https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80)"><div class="menu-detail-text"><b>What Is Wig Revamp?</b><p>We take your old wig, wash it, treat it, colour it and restyle it — it returns like new. Your wig, reborn.</p><i>"Your hair is your crown. Wear it like a queen." — Velvet Mane</i></div></div></div>
+</div>
+<div class="menu-row" onclick="toggleMenu(this)">
+<div class="menu-head"><h3>Velvet Treatment</h3><div class="dots"></div><div class="price">$40</div><p>Deep moisture, protein and scalp massage for healthy hair.</p></div>
+<div class="menu-detail"><div class="menu-detail-inner" style="background-image:url(https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80)"><div class="menu-detail-text"><b>What Is Velvet Treatment?</b><p>Deep moisture, protein and a relaxing scalp massage. For natural and relaxed hair that needs care. Healthy hair is true luxury.</p><i>"Healthy hair is the most beautiful accessory." — Velvet Mane</i></div></div></div>
+</div>
+<div class="menu-row" onclick="toggleMenu(this)">
+<div class="menu-head"><h3>Bridal Glam <span class="tag" style="background:#E8C47A">BRIDE</span></h3><div class="dots"></div><div class="price">$320</div><p>Bride and two bridesmaids. Trial session and big day glamour.</p></div>
+<div class="menu-detail"><div class="menu-detail-inner" style="background-image:url(https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=900&q=80)"><div class="menu-detail-text"><b>What Is Bridal Glam?</b><p>A complete bridal package: trial session, big day hair and makeup, for the bride and two bridesmaids. You will shine above everyone.</p><i>"On your wedding day, you should look like yourself at your most beautiful." — Bobbi Brown</i></div></div></div>
+</div>
+</div>
+</div>
+
+<!-- WORKING INTERACTIVE BEFORE / AFTER -->
+<div class="section" style="padding-top:0">
+<div class="section-title">
+<small>BEFORE / AFTER</small>
+<h2>See The Transformation</h2>
+<p>Drag across the photo or slide the bar below to reveal the Velvet Mane finish.</p>
+</div>
+<div class="ba-wrap">
+<div class="ba-box" id="baBox">
+<div class="ba-after"></div>
+<div class="ba-before" id="baBefore"></div>
+<div class="ba-divider" id="baDivider"><div class="ba-handle">↔</div></div>
+<span class="ba-label" style="left:14px">BEFORE</span>
+<span class="ba-label" style="right:14px;background:#4B0F2E;color:#fff">AFTER • VELVET MANE</span>
+</div>
+<div class="ba-controls">
+<span>BEFORE</span>
+<input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" oninput="updateBA(this.value)">
+<span>AFTER</span>
+</div>
+</div>
+</div>
+
+<div class="section" id="lookbook" style="padding-top:0">
+<div class="section-title">
+<small>THE LOOKBOOK</small>
+<h2>Soft. Silky. Royal.</h2>
+<p>A curated collection of signature looks.</p>
+</div>
+<div class="lookbook" style="display:flex;gap:14px;overflow-x:auto;padding:10px 4px 20px">
+<div class="look-card"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Silk Royal"><div class="look-text"><small>LOOK 01 • SILK</small><b>Silk Royal</b><p>A soft install with melted edges and a shine that does not fade.</p></div></div>
+<div class="look-card"><img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=600&q=80" alt="Braids Queen"><div class="look-text"><small>LOOK 02 • BRAIDS</small><b>Braids Queen</b><p>Neat knotless braids. Long, light and painless. Queen energy.</p></div></div>
+<div class="look-card"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80" alt="Wig Reborn"><div class="look-text"><small>LOOK 03 • WIG</small><b>Wig Reborn</b><p>An old wig revamped to new. Nobody will know the difference.</p></div></div>
+<div class="look-card"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Bride Glow"><div class="look-text"><small>LOOK 04 • BRIDAL</small><b>Bride Glow</b><p>Bridal glamour that turns every head in the room.</p></div></div>
+<div class="look-card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Velvet Touch"><div class="look-text"><small>LOOK 05 • TREATMENT</small><b>Velvet Touch</b><p>Healthy, soft and shining hair after treatment.</p></div></div>
+</div>
+</div>
+
+<div class="section" id="shop" style="padding-top:0">
+<div class="section-title">
+<small>VELVET SHOP • MAKE MONEY WHILE YOU SLEEP</small>
+<h2>Shop Luxury Hair</h2>
+<p>Order products on WhatsApp. Demonstration shop.</p>
+</div>
+<div class="shop-grid">
+<div class="shop-card"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=600&q=80" alt="Bone Straight Wig"><h3>Bone Straight Wig 26"</h3><p>Silky, full, luxury bone straight. Ready to wear.</p><div class="price">$350</div><a class="shop-btn" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Bone%20Straight%20Wig%2026%20inch." target="_blank">Order on WhatsApp (Demo)</a></div>
+<div class="shop-card"><img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80" alt="Velvet Hair Oil"><h3>Velvet Hair Oil</h3><p>Growth oil for shine, softness and healthy edges.</p><div class="price">$25</div><a class="shop-btn" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Velvet%20Hair%20Oil." target="_blank">Order on WhatsApp (Demo)</a></div>
+<div class="shop-card"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Edge Control Set"><h3>Edge Control + Brush Set</h3><p>Strong hold, no white flakes. Sleek edges all day.</p><div class="price">$18</div><a class="shop-btn" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Edge%20Control%20Set." target="_blank">Order on WhatsApp (Demo)</a></div>
+<div class="shop-card"><img src="https://images.unsplash.com/photo-1507152832244-10d45c7eda57?auto=format&fit=crop&w=600&q=80" alt="Curly Wig 22"><h3>Curly Wig 22"</h3><p>Bouncy curls, soft and full. Perfect for parties.</p><div class="price">$280</div><a class="shop-btn" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Curly%20Wig%2022%20inch." target="_blank">Order on WhatsApp (Demo)</a></div>
+</div>
+</div>
+
+<div class="section" style="padding-top:0">
+<div class="section-title">
+<small>GIFT CARDS • LUXURY GIFTING</small>
+<h2>Give The Gift Of Beauty</h2>
+<p>A luxurious gift for someone you love. Demonstration gift cards.</p>
+</div>
+
+<div class="gift-grid">
+
+  <div class="gift-card" style="background:linear-gradient(135deg,#4B0F2E,#D46A8A)">
+    <small style="letter-spacing:3px;font-weight:700">VELVET MANE • GIFT CARD</small>
+    <div class="gift-amount">$20</div>
+    <p>Perfect for a treatment or a birthday treat. Delivered instantly on WhatsApp.</p>
+    <a href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20$20%20Gift%20Card." target="_blank">Buy Gift Card (Demo)</a>
+  </div>
+
+  <div class="gift-card" style="background:linear-gradient(135deg,#2A0A1E,#C6A15B)">
+    <small style="letter-spacing:3px;font-weight:700">VELVET MANE • MOST POPULAR</small>
+    <div class="gift-amount">$50</div>
+    <p>Perfect for Silk Install or Braids. The most gifted card.</p>
+    <a href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20$50%20Gift%20Card." target="_blank">Buy Gift Card (Demo)</a>
+  </div>
+
+  <div class="gift-card" style="background:linear-gradient(135deg,#1A0512,#4B0F2E)">
+    <small style="letter-spacing:3px;font-weight:700">VELVET MANE • ROYAL GIFT</small>
+    <div class="gift-amount">$100</div>
+    <p>Perfect for Bridal or a full luxury day. Royal gifting.</p>
+    <a href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20$100%20Gift%20Card." target="_blank">Buy Gift Card (Demo)</a>
+  </div>
+
+</div>
+</div>
+<div class="section" style="padding-top:0">
+<div class="section-title">
+<small>VIP PACKAGES • THE ROYAL EXPERIENCE</small>
+<h2>Go Royal, Go VIP</h2>
+<p>When clients see VIP, the regular price looks affordable.</p>
+</div>
+<div class="vip-grid">
+<div class="vip-card" style="background:linear-gradient(135deg,#4B0F2E,#7A2A4A)"><small style="letter-spacing:3px;font-weight:700">VELVET ROYAL • EXCLUSIVE</small><h3>Velvet Royal</h3><div class="vip-price">$350</div><ul><li>✓ Silk Install + Treatment</li><li>✓ Manicure + Pedicure</li><li>✓ Free Velvet Hair Oil</li><li>✓ Professional Photoshoot</li><li>✓ Priority Booking for 1 Month</li></ul><a href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Velvet%20Royal%20Package." target="_blank">Book Velvet Royal (Demo)</a></div>
+<div class="vip-card" style="background:linear-gradient(135deg,#1A0512,#C6A15B)"><small style="letter-spacing:3px;font-weight:700">MOST EXCLUSIVE • BRIDE SUPREME</small><h3>Bride Supreme</h3><div class="vip-price">$650</div><ul><li>✓ Bride + 4 Bridesmaids</li><li>✓ Trial + Big Day Glam</li><li>✓ Free Wig / Install for Bride</li><li>✓ Luxury Gift Box</li><li>✓ Home Service Available</li></ul><a href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20Bride%20Supreme%20Package." target="_blank">Book Bride Supreme (Demo)</a></div>
+</div>
+</div>
+<div class="section" style="padding-top:0">
+<div class="club">
+<div>
+<small style="letter-spacing:3px;font-weight:700">VELVET CLUB • EXCLUSIVE MEMBERSHIP</small>
+<h2>Luxury,<br>Every Month.</h2>
+<p>Join Velvet Club and receive 20% off all styles, priority booking, and a complimentary treatment every month. This is a demonstration membership showing how a real salon can sell membership online.</p>
+</div>
+<div style="text-align:center;position:relative;z-index:2">
+<p style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;margin:0">$65<span style="font-size:16px"> / Month</span></p>
+<a class="btn-main" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20to%20join%20Velvet%20Club." target="_blank" style="background:#E8C47A;color:#2A0A1E">Join Velvet Club (Demo)</a>
+</div>
+</div>
+</div>
+<div class="section" style="padding-top:0">
+<div class="section-title">
+<small>VISIT US • LUXURY HOURS</small>
+<h2>We Are Open For You</h2>
+</div>
+<div class="hours-box">
+<div>
+<p style="margin:0;font-size:18px;font-weight:700;font-family:'Playfair Display',serif"><span class="dot"></span> <span id="openStatus">OPEN NOW</span> <span style="color:#FFD700">✦</span> <span style="font-size:12px;letter-spacing:2px;font-family:'Poppins',sans-serif">DEMONSTRATION STATUS</span></p>
+<p style="margin:12px 0 0;color:#F5E1E8;line-height:2;font-size:14px">Monday - Saturday: <b style="color:#FFD700">9:00 AM - 7:00 PM</b><br>Sunday: <b style="color:#FFD700">12:00 PM - 5:00 PM</b><br>Location: Demo Address, Ibadan (Demo)</p>
+</div>
+<div style="text-align:right">
+<a class="btn-main" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20directions." target="_blank" style="background:#FFD700;color:#2A0A1E;min-width:170px">Get Directions (Demo)</a>
+<p style="font-size:12px;color:#F8C8D8;margin:10px 0 0">Demo Number: +234 800 000 0000</p>
+</div>
+</div>
+</div>
+<div class="section" style="padding-top:0">
+<div class="section-title">
+<small>LOVE NOTES • DEMONSTRATION CLIENTS</small>
+<h2>What Demonstration Clients Say</h2>
+<p>Demonstration testimonials that show social proof for a real salon.</p>
+</div>
+<div class="testi-grid">
+<div class="testi"><div class="stars">★★★★★</div><b>Amara</b><p>"My install looked so natural. Everybody thought it was my real hair. Velvet Mane is luxury."</p><small style="color:#C6A15B;font-weight:700">DEMO CLIENT</small></div>
+<div class="testi"><div class="stars">★★★★★</div><b>Chioma</b><p>"My braids were so neat and painless. The salon felt like a palace. I will return every month."</p><small style="color:#C6A15B;font-weight:700">DEMO CLIENT</small></div>
+<div class="testi"><div class="stars">★★★★★</div><b>Funke — Demo Bride</b><p>"My bridal glamour was perfect. I cried when I saw myself. Thank you, Velvet Mane."</p><small style="color:#C6A15B;font-weight:700">DEMO BRIDE</small></div>
+</div>
+</div>
+<div class="section" id="booking" style="padding-top:0">
+<div class="booking-wrap">
+<small style="letter-spacing:3px;font-weight:700;color:#C6A15B">BOOK YOUR CHAIR • DELUXE</small>
+<h2>3 Steps To Your<br>New Look</h2>
+<div class="step"><span>1 • CHOOSE YOUR STYLE</span><span>2 • PICK A DATE</span><span>3 • SEND ON WHATSAPP</span></div>
+<p>This is a demonstration form. It will open the demonstration WhatsApp number. No real booking will be made. In a real salon, your booking will be confirmed after a 50% deposit.</p>
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="phone" placeholder="Your WhatsApp Number">
+<select id="service">
+<option>Silk Install - $120</option>
+<option>Knotless Braids - $80</option>
+<option>Luxury Wig Revamp - $55</option>
+<option>Velvet Treatment - $40</option>
+<option>Bridal Glam - $320</option>
+<option>Velvet Royal - $350</option>
+<option>Bride Supreme - $650</option>
+<option>Velvet Club - $65 / Month</option>
+</select>
+<input type="date" id="date">
+<button class="btn-main" style="border:none;width:100%;cursor:pointer" onclick="sayHi()">SEND BOOKING ON WHATSAPP (DEMO)</button>
+<a class="wa-btn" href="https://wa.me/2348000000000?text=Hello%20Velvet%20Mane%20(DEMO)%2C%20I%20want%20to%20book." target="_blank">CHAT ON WHATSAPP (DEMO)</a>
+<p id="msg" style="color:#C6A15B;font-weight:700"></p>
+<p id="msg2" style="font-size:12px"></p>
+</div>
+</div>
+<div class="section" style="text-align:center;padding-top:0">
+<h2 style="font-size:36px;color:#4B0F2E">Want This For Your Salon?</h2>
+<p style="color:#7A5A6A;max-width:600px;margin:auto;line-height:1.7">This Velvet Mane is a demonstration. Bravo Knight can build this same unique and elegant style for your real salon. Not a template — built for your brand.</p>
+<div class="bottom-btns">
+<a class="btn-main" href="portfolio.html" style="background:#fff;color:#4B0F2E;border:1px solid #4B0F2E">← GO BACK TO PORTFOLIO</a>
+<a class="btn-main" href="https://wa.me/2349051954020?text=Hello%20Bravo%20Knight%2C%20I%20came%20from%20Velvet%20Mane%20demo%20and%20I%20want%20a%20website%20like%20this." target="_blank">I WANT A WEBSITE LIKE THIS →</a>
+</div>
+</div>
+<div class="footer">
+<b>VELVET MANE</b><br>
+LUXURY HAIR ATELIER (DEMO) • BY BRAVO KNIGHT<br>
+Demo Number: +234 800 000 0000 • Real Developer: +234 905 195 4020<br>
+Copyright 2026 Bravo Knight. All Rights Reserved.
+</div>
+<script>
+function toggleMenu(row){
+  var d=row.querySelector(".menu-detail");
+  if(!d)return;
+  d.classList.toggle("open");
+}
+
+function updateBA(val){
+  val=Math.max(0,Math.min(100,val));
+  document.getElementById("baBefore").style.clipPath="inset(0 "+(100-val)+"% 0 0)";
+  document.getElementById("baDivider").style.left=val+"%";
+  document.getElementById("baRange").value=val;
+}
+
+(function(){
+  var box=document.getElementById("baBox");
+  var dragging=false;
+  function move(clientX){
+    var rect=box.getBoundingClientRect();
+    var pct=((clientX-rect.left)/rect.width)*100;
+    updateBA(pct);
+  }
+  box.addEventListener("mousedown",function(e){dragging=true;move(e.clientX);});
+  window.addEventListener("mousemove",function(e){if(dragging)move(e.clientX);});
+  window.addEventListener("mouseup",function(){dragging=false;});
+  box.addEventListener("touchstart",function(e){dragging=true;move(e.touches[0].clientX);},{passive:true});
+  box.addEventListener("touchmove",function(e){if(dragging)move(e.touches[0].clientX);},{passive:true});
+  window.addEventListener("touchend",function(){dragging=false;});
+})();
+
+function sayHi(){
+  var n=document.getElementById("name").value;
+  var p=document.getElementById("phone").value;
+  var s=document.getElementById("service").value;
+  var d=document.getElementById("date").value;
+  if(n==""||p==""){
+    document.getElementById("msg").innerHTML="Please enter your name and WhatsApp number.";
+  }else{
+    var text="Hello Velvet Mane (DEMO), my name is "+n+". I want "+s+". My WhatsApp is "+p+". Preferred date: "+d+". This is a demonstration booking.";
+    document.getElementById("msg").innerHTML="Thank you "+n+". Opening WhatsApp demo...";
+    document.getElementById("msg2").innerHTML="Demo number: +234 800 000 0000";
+    window.open("https://wa.me/2348000000000?text="+encodeURIComponent(text),"_blank");
+  }
+}
+
+var h=new Date().getHours();
+var day=new Date().getDay();
+var open=false;
+if(day==0){open=(h>=12&&h<17)}else{open=(h>=9&&h<19)}
+document.getElementById("openStatus").innerHTML=open?"OPEN NOW":"CLOSED • OPENS SOON";
+</script>
+</body>
+</html>
+

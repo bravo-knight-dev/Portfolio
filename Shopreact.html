@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knight Kicks - Shoe Shop Project | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#F6F6F6}
+.top{background:#FF3B00;color:#fff;padding:10px;text-align:center;font-size:12px;font-weight:900}
+.demo-top{background:#111;color:#FF3B00;text-align:center;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:1px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#111;position:sticky;top:0;z-index:10}
+.logo{color:#fff;font-size:22px;font-weight:900}
+.logo span{color:#FF3B00}
+.cartbtn{background:#FF3B00;color:#fff;border:none;padding:11px 16px;border-radius:25px;font-weight:900}
+.search{max-width:800px;margin:14px auto;padding:0 12px}
+.search input{width:100%;padding:13px;border-radius:30px;border:1px solid #DDD;outline:none;font-size:15px}
+.def{max-width:800px;margin:8px auto;background:#fff;border-left:4px solid #FF3B00;padding:12px 14px;font-size:13px;line-height:1.7;color:#555}
+.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px;max-width:1100px;margin:auto}
+.card{width:170px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.08);position:relative}
+.card img{width:100%;height:140px;object-fit:cover}
+.demo-badge{position:absolute;top:8px;left:8px;background:#FF3B00;color:#fff;font-size:9px;font-weight:900;padding:4px 7px;border-radius:20px;letter-spacing:1px}
+.body{padding:10px}
+.body h3{font-size:13px;line-height:1.4;height:36px;overflow:hidden}
+.price{color:#FF3B00;font-weight:900;font-size:17px;margin-top:5px}
+.old{color:#999;font-size:11px;text-decoration:line-through;margin-left:4px}
+.add{width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:25px;font-weight:900;margin-top:8px}
+.cart{max-width:650px;margin:20px auto;background:#fff;border-radius:14px;padding:16px}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEE;font-size:14px}
+.total{font-weight:900;text-align:right;margin-top:10px;font-size:18px}
+.total span{color:#FF3B00}
+.checkout{width:100%;background:#FF3B00;color:#fff;border:none;padding:13px;border-radius:30px;font-weight:900;margin-top:10px}
+.demo-form{background:#FFF3E0;border:1px solid #FF3B00;padding:10px;border-radius:10px;text-align:center;font-size:12px;font-weight:800;color:#111;margin-bottom:12px}
+.footer{text-align:center;padding:24px 16px;background:#111;color:#AAA;font-size:12px;line-height:1.8}
+.footer b{color:#fff;font-size:14px}
+.footer span{color:#FF3B00}
+.foot-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.foot-btn{display:inline-block;padding:13px 20px;font-weight:900;font-size:12px;letter-spacing:1px;text-decoration:none;border-radius:30px}
+.foot-back{background:transparent;color:#FF3B00;border:2px solid #FF3B00}
+.foot-want{background:#FF3B00;color:#fff}
+</style>
+</head>
+<body>
+<div class="demo-top">DEMO PROJECT BY BRAVO KNIGHT • NOT A REAL STORE • FAKE SHOP FOR DEMO ONLY</div>
+<div class="top">KNIGHT KICKS - SHOE SHOP PROJECT BY BRAVO KNIGHT • DEMO</div>
+<div class="nav"><div class="logo">KNIGHT <span>KICKS</span></div><button class="cartbtn" onclick="showCart()">CART (<span id="cartCount">0</span>)</button></div>
+<div class="search"><input id="search" placeholder="Search shoes... Nike, Jordan, Adidas" oninput="render()"></div>
+<div class="def"><b>What is Knight Kicks?</b> A demonstration shoe shop website. It shows how a real shoe shop can sell online - search, add to cart, and order on WhatsApp. Prices and stock are for demonstration only, not a real store.</div>
+<div class="grid" id="grid"></div>
+<div class="cart" id="cartBox"><h2>Your Cart • Demo</h2>
+<div class="demo-form">⚠️ DEMO CART - FOR DEMONSTRATION ONLY<br><span style="font-weight:400">No real order will be placed. Prices are demo prices.</span></div>
+<div id="cartItems"><p style="color:#888">Cart is empty.</p></div><p class="total">TOTAL: <span id="total">N0</span></p><button class="checkout" onclick="checkout()">ORDER ON WHATSAPP • DEMO</button><p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Demo only - This will open WhatsApp with demo order message. No payment will be taken.</p></div>
+<div class="footer"><b>KNIGHT <span>KICKS</span> • DEMO</b><br>Just a demo project built for fun and practice - not a client job, not a real store.<br>Created to show what a real shoe shop could look like online.<br>DEMONSTRATION - NOT A REAL STORE • DEMO PRICES ONLY<br>Built by Bravo Knight - Ibadan | WhatsApp +234 905 195 4020 | Instagram @bravoknight.dev<br>Copyright 2026 Bravo Knight. All Rights Reserved.
+<div class="foot-btns">
+<a class="foot-btn foot-back" href="portfolio.html">← GO BACK TO PORTFOLIO</a>
+<a class="foot-btn foot-want" href="https://wa.me/2349051954020?text=Hello Bravo, I want a website like Knight Kicks">I WANT A WEBSITE LIKE THIS →</a>
+</div>
+</div>
+<script>
+let products=[
+{id:1,name:"Nike Air Force 1 White",price:28500,old:42000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:2,name:"Air Jordan Retro High Black Red",price:45000,old:68000,img:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600"},
+{id:3,name:"Adidas Ultra Boost Running",price:32000,old:48000,img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600"},
+{id:4,name:"New Balance 550 White Grey",price:38000,old:55000,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600"},
+{id:5,name:"Timberland Leather Boots",price:52000,old:75000,img:"https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"},
+{id:6,name:"Nike Comfort Slides",price:12000,old:18000,img:"https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600"},
+{id:7,name:"Puma RS-X Bold Sneakers",price:30000,old:45000,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"},
+{id:8,name:"Vans Old Skool Black White",price:25000,old:36000,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600"},
+{id:9,name:"Nike Air Zoom Running",price:38000,old:52000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{id:10,name:"Chelsea Leather Boots Brown",price:48000,old:65000,img:"https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=600"},
+{id:11,name:"Converse Chuck Taylor High",price:22000,old:32000,img:"https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=600"},
+{id:12,name:"Adidas Samba Classic",price:27000,old:40000,img:"https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=600"},
+{id:13,name:"Nike Dunk Low Panda",price:40000,old:58000,img:"https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=600"},
+{id:14,name:"Reebok Classic Leather",price:26000,old:38000,img:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600"},
+{id:15,name:"Jordan 4 Retro White",price:55000,old:78000,img:"https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=600"},
+{id:16,name:"Nike Blazer Mid 77",price:33000,old:47000,img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600"},
+{id:17,name:"Adidas Yeezy Boost 350",price:60000,old:85000,img:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600"},
+{id:18,name:"Puma Suede Classic Black",price:24000,old:35000,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"},
+{id:19,name:"Nike Air Max 90",price:42000,old:60000,img:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"},
+{id:20,name:"Balenciaga Triple S Style",price:75000,old:98000,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600"},
+{id:21,name:"Crocs Classic Clog",price:15000,old:22000,img:"https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600"},
+{id:22,name:"Loafers Brown Leather",price:35000,old:50000,img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600"}
+];
+let cart=[];
+function render(){ let q=document.getElementById("search").value.toLowerCase(); let list=products.filter(p=>p.name.toLowerCase().includes(q)); let html=""; list.forEach(p=>{ html+='<div class="card"><span class="demo-badge">DEMO</span><img src="'+p.img+'"><div class="body"><h3>'+p.name+'</h3><div><span class="price">N'+p.price.toLocaleString()+'</span><span class="old">N'+p.old.toLocaleString()+'</span></div><button class="add" onclick="addToCart('+p.id+')">ADD TO CART +</button></div></div>'; }); document.getElementById("grid").innerHTML=html; }
+function addToCart(id){ let p=products.find(x=>x.id===id); cart.push(p); document.getElementById("cartCount").innerText=cart.length; alert(p.name+" added to cart! (Demo)"); renderCart(); }
+function renderCart(){ if(cart.length===0){document.getElementById("cartItems").innerHTML='<p style="color:#888">Cart is empty.</p>';document.getElementById("total").innerText="N0";return;} let h=""; let total=0; cart.forEach(i=>{total+=i.price;h+='<div class="item"><span>'+i.name+' • Demo</span><b>N'+i.price.toLocaleString()+'</b></div>';}); document.getElementById("cartItems").innerHTML=h; document.getElementById("total").innerText="N"+total.toLocaleString(); }
+function showCart(){document.getElementById("cartBox").scrollIntoView({behavior:"smooth"});}
+function checkout(){ if(cart.length===0){alert("Cart is empty.");return;} let total=cart.reduce((s,i)=>s+i.price,0); let msg="Hello Bravo Knight, I want to order from Knight Kicks (DEMO): "+cart.map(i=>i.name).join(", ")+" Total: N"+total.toLocaleString()+" - This is a demo order."; window.open("https://wa.me/2349051954020?text="+encodeURIComponent(msg),"_blank"); }
+render();
+</script>
+</body>
+</html>

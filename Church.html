@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Mary's Catholic Church - Demo</title>
+<style>
+_{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#FFF8E8;color:#2A1215;line-height:1.7}
+.wrap{max-width:460px;margin:0 auto;background:#FFF8E8;min-height:100vh;border-left:1px solid #E8DCC0;border-right:1px solid #E8DCC0}
+.top{background:linear-gradient(90deg,#3A0710,#5A0E1A,#3A0710);color:#F5E8C8;padding:12px 10px;text-align:center;font-size:11px;position:sticky;top:0;z-index:20;border-bottom:2px solid #D4AF37}
+.top b{color:#FFD700}
+.top .deluxe-line{height:2px;background:linear-gradient(90deg,transparent,#D4AF37,#FFD700,#D4AF37,transparent);margin-top:8px}
+.top .deluxe-text{letter-spacing:3px;font-weight:800;color:#FFD700;font-size:11px}
+.hero{position:relative;background:linear-gradient(180deg,rgba(90,14,26,.82),rgba(58,7,16,.95)),url(https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=800);background-size:cover;background-position:center;color:#fff;padding:50px 18px 36px;text-align:center;border-bottom:3px solid #D4AF37}
+.hero-frame{position:absolute;inset:12px;border:1px solid rgba(212,175,55,0.6);pointer-events:none}
+.hero-frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,0.35);pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.hero-cross-wrap{width:72px;height:72px;margin:0 auto;border:2px solid #D4AF37;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(212,175,55,0.6),inset 0 0 15px rgba(212,175,55,0.3);background:rgba(0,0,0,0.35)}
+.hero-cross{font-size:36px;color:#FFD700;text-shadow:0 0 18px #FFD700}
+.hero-orn{color:#FFD700;letter-spacing:8px;margin:12px 0;font-size:13px;text-shadow:0 0 12px #FFD700}
+.pill{background:linear-gradient(90deg,#D4AF37,#FFD700,#FFF8C0,#D4AF37);background-size:200% auto;color:#5A0E1A;padding:9px 20px;border-radius:999px;display:inline-block;font-weight:800;font-size:12px;box-shadow:0 0 20px rgba(212,175,55,0.6);animation:goldShimmer 2.5s linear infinite}
+@keyframes goldShimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.hero h1{font-size:40px;line-height:1.05;margin:18px 0 10px}
+.hero h1 span{background:linear-gradient(90deg,#fff,#FFD700,#FFF8C0,#FFD700,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShimmer 3s linear infinite}
+.hero p{opacity:.95;font-size:14px}
+.hero-verse{margin-top:16px;background:#fff;color:#5A0E1A;border:2px solid #D4AF37;padding:14px;border-radius:14px;box-shadow:0 0 20px rgba(212,175,55,0.35)}
+.hero-verse b{font-size:14px;line-height:1.6;display:block}
+.hero-verse span{color:#8A2A3A;font-size:11px;font-weight:700;letter-spacing:1px}
+.gold-btn{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#5A0E1A;padding:15px;border:none;border-radius:999px;width:100%;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;box-shadow:0 0 25px rgba(212,175,55,0.6)}
+.box{background:#fff;width:92%;max-width:460px;padding:24px 18px;margin:18px auto;border-radius:22px;border:1px solid #E8DCC0}
+.box.burg{background:#5A0E1A;color:#F5E8C8;border-color:#D4AF37}
+h2{text-align:center;font-size:22px;margin-bottom:6px;color:#5A0E1A}
+.box.burg h2{color:#FFD700}
+.center{text-align:center}
+.sub{font-size:12px;opacity:.65;text-align:center;margin-bottom:14px}
+.def{background:#FFF8E8;border:1px solid #D4AF37;border-left:4px solid #D4AF37;padding:14px;border-radius:10px;font-size:13px;line-height:1.8;margin-bottom:14px}
+.box.burg .def{background:#3A0710;color:#F5E8C8;border-color:#D4AF37}
+.def b{color:#5A0E1A;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px}
+.box.burg .def b{color:#FFD700}
+.mass-row{background:#FFF8E8;padding:14px;border-radius:14px;display:flex;justify-content:space-between;margin:8px 0;font-size:14px;font-weight:700;border:1px solid #E8DCC0;cursor:pointer;color:#5A0E1A}
+.mass-row span:last-child{color:#B78A2E}
+.mass-detail{max-height:0;overflow:hidden;transition:max-height 0.7s ease}
+.mass-detail.open{max-height:420px}
+.mass-detail-inner{background:#FFF8E8;padding:14px;border-radius:12px;margin-top:8px;font-size:13px;line-height:1.8;border-left:3px solid #D4AF37;color:#2A1215;text-align:left}
+.mass-verse{margin-top:10px;color:#5A0E1A;font-style:italic;font-size:13px;font-weight:700}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#FFF8E8;padding:18px 10px;border-radius:16px;text-align:center;font-size:13px;font-weight:700;border:1px solid #E8DCC0;cursor:pointer;color:#5A0E1A}
+.mini span{font-size:22px;display:block;margin-bottom:6px}
+.sac-detail{max-height:0;overflow:hidden;transition:max-height 0.7s ease}
+.sac-detail.open{max-height:420px}
+.sac-detail-inner{background:#FFF8E8;padding:14px;border-radius:12px;margin-top:10px;font-size:13px;line-height:1.8;border-left:3px solid #D4AF37;text-align:left;color:#2A1215}
+.prayer{background:#FFF8E8;padding:18px;border-radius:16px;margin-top:10px;font-size:14px;border-left:4px solid #D4AF37;font-style:italic;color:#2A1215}
+.verse-box{background:#FFF8E8;padding:20px;border-radius:16px;text-align:center;border:2px solid #D4AF37;margin-top:10px}
+.verse-box p{font-size:16px;font-style:italic;color:#5A0E1A;line-height:1.7}
+.verse-box small{color:#8A2A3A;font-weight:700}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.gal-wrap{position:relative;opacity:0;cursor:pointer}
+.gal-wrap.dropping{animation:dropPic 0.9s ease forwards}
+@keyframes dropPic{0%{opacity:0;transform:translateY(-70px)}100%{opacity:1;transform:translateY(0)}}
+.gallery img{width:100%;height:95px;object-fit:cover;border-radius:14px;border:1px solid #E8DCC0}
+.gal-badge{position:absolute;top:6px;left:6px;background:#D4AF37;color:#5A0E1A;font-size:9px;font-weight:800;padding:3px 6px}
+input,textarea,select{width:100%;padding:14px;margin:6px 0 14px;border-radius:14px;border:1px solid #E8DCC0;background:#FFF8E8;color:#2A1215;font-size:14px;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#D4AF37}
+label{font-size:13px;font-weight:700;color:#5A0E1A}
+button{padding:15px;border:none;border-radius:999px;width:100%;font-size:15px;font-weight:800;cursor:pointer}
+.btn-main{background:#5A0E1A;color:#fff}
+.btn-whatsapp{background:#25D366;color:#fff;margin-bottom:10px}
+.footer{background:#3A0710;color:#F5E8C8;padding:32px 20px;text-align:center;font-size:13px;line-height:1.7;margin-top:20px;border-top:2px solid #D4AF37}
+a.link{display:block;text-align:center;margin-top:12px;color:#FFD700;text-decoration:none;font-size:13px;font-weight:700}
+.candle{font-size:36px}
+.ann-item{background:#FFF8E8;padding:14px;border-radius:14px;margin:8px 0;border:1px solid #E8DCC0;text-align:left}
+.ann-item b{color:#5A0E1A}
+.ann-item p{font-size:13px;color:#6A4A4A}
+.ann-verse{margin-top:8px;color:#5A0E1A;font-style:italic;font-size:12px;border-left:3px solid #D4AF37;padding-left:10px;font-weight:700}
+.step{padding:12px;border-radius:12px;text-align:center;font-weight:800;font-size:13px;margin:6px 0}
+.step1{background:#5A0E1A;color:#fff}
+.step2{background:#D4AF37;color:#5A0E1A}
+.step3{background:#FFF8E8;color:#5A0E1A;border:1px solid #D4AF37}
+.give-card{background:#FFF8E8;border:1px solid #D4AF37;padding:16px;border-radius:14px;text-align:center;margin:8px 0}
+.give-card b{color:#5A0E1A}
+.give-card p{font-size:13px;color:#6A4A4A}
+.give-card a{display:inline-block;margin-top:10px;background:#5A0E1A;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;font-size:13px}
+.demo-tag{background:#D4AF37;color:#5A0E1A;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;display:inline-block;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="deluxe-text">✦ ST. MARY'S • CATHOLIC CHURCH ✦</div>DEMO PROJECT BY BRAVO KNIGHT • <b>NOT A REAL PARISH</b> • FAKE NUMBER FOR DEMO ONLY<div class="deluxe-line"></div></div>
+<div class="hero">
+<div class="hero-frame"></div>
+<div class="hero-inner">
+<div class="hero-cross-wrap"><div class="hero-cross">✝</div></div>
+<div class="hero-orn">— ✦ — ✦ —</div>
+<div class="pill">WELCOME HOME - FAITH, HOPE, LOVE</div>
+<h1>St. Mary's<br><span>Catholic Church</span></h1>
+<p>Ibadan - Where Heaven Touches Earth<br>Come, Let Us Worship Together</p>
+<div class="hero-verse"><b id="heroVerseText">"I can do all things through Christ who strengthens me."</b><span id="heroVerseRef">PHILIPPIANS 4:13</span></div>
+<button class="gold-btn" onclick="document.getElementById('prayer').scrollIntoView({behavior:'smooth'})">Request Prayer Now</button>
+<p style="font-size:11px;opacity:.6;margin-top:12px">DEMO WEBSITE • DESIGNED BY BRAVO KNIGHT</p>
+</div>
+</div>
+<div class="box">
+<h2>Verse of the Day</h2>
+<p class="sub">A new verse every day</p>
+<div class="verse-box">
+<div style="font-size:22px">🕊️</div>
+<p id="verseOfDay">"I can do all things through Christ who strengthens me."</p>
+<small id="verseRef">— PHILIPPIANS 4:13</small><br>
+<small id="verseDay" style="color:#B78A2E">DAY 1 OF 30</small>
+</div>
+</div>
+<div class="box">
+<h2>Mass Times</h2>
+<p class="sub">Tap any Mass to expand am</p>
+<div class="def"><b>WHAT IS MASS?</b>The Mass is the highest form of Catholic worship. It is where we listen to God's Word, offer thanksgiving, and receive Jesus in Holy Communion.</div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>Sunday - 7:30am</span><span>First Mass</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> First Sunday Mass, quiet and reverent.<br><b>What To Expect:</b> Arrive 15 mins early, hymn book, Holy Communion, blessing.<br><b>Who Is It For?</b> Early risers, families, elderly.<div class="mass-verse">"This is the day the Lord has made; let us rejoice." — PSALM 118:24</div></div></div></div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>Sunday - 9:00am</span><span>Main Mass</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> Main Sunday Mass where whole parish gathers.<br><b>What To Expect:</b> Full choir, readings, homily, Communion, announcements.<br><b>Who Is It For?</b> Everyone - families, youth, visitors.<div class="mass-verse">"How good it is when God's people live together in unity." — PSALM 133:1</div></div></div></div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>Sunday - 6:00pm</span><span>Evening</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> Calm evening Mass to end Sunday with God.<br><b>What To Expect:</b> Softer music, quiet prayer, thanksgiving.<div class="mass-verse">"In peace I will lie down and sleep." — PSALM 4:8</div></div></div></div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>Weekday - 6:30am</span><span>Morning</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> Short daily Mass to start day with God.<br><b>What To Expect:</b> 30-40 mins, simple, peaceful, no choir.<div class="mass-verse">"In the morning, Lord, you hear my voice." — PSALM 5:3</div></div></div></div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>Saturday - 4:30pm</span><span>Confession</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> Confess sins and receive God's mercy and peace.<br><b>What To Expect:</b> Private, kind priest, no judgement, only mercy. 5-10 mins.<div class="mass-verse">"If we confess our sins, he is faithful to forgive us." — 1 JOHN 1:9</div></div></div></div>
+<div onclick="toggleMass(this)"><div class="mass-row"><span>First Friday - 5pm</span><span>Adoration</span></div><div class="mass-detail"><div class="mass-detail-inner"><b>Definition:</b> Silent prayer before Jesus in Blessed Sacrament.<br><b>What To Expect:</b> Quiet church, candles, soft music, personal prayer.<div class="mass-verse">"Come to me, all who are weary, and I will give you rest." — MATTHEW 11:28</div></div></div></div>
+</div>
+<div class="box burg">
+<h2>What We Do - Sacraments</h2>
+<p class="sub" style="color:#F5E8C8;opacity:.8">Tap any one to learn more</p>
+<div class="def"><b>WHAT IS A SACRAMENT?</b>A visible sign of God's invisible grace. The Catholic Church has seven Sacraments. Each one brings us closer to God at different stages of life.</div>
+<div class="mini-grid">
+<div class="mini" onclick="toggleSac(this)"><span>✝️</span>Daily Mass<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Daily worship where we receive Jesus.<br><b>What To Expect:</b> Readings, homily, Communion.<div class="mass-verse">"Man shall not live by bread alone." — MATTHEW 4:4</div></div></div></div>
+<div class="mini" onclick="toggleSac(this)"><span>🕯️</span>Adoration<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Silent prayer before Jesus.<br><b>What To Expect:</b> Quiet, candles, personal prayer.<div class="mass-verse">"Be still, and know that I am God." — PSALM 46:10</div></div></div></div>
+<div class="mini" onclick="toggleSac(this)"><span>✝️</span>Bible Study<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Learn God's Word together.<br><b>What To Expect:</b> Reading, discussion, questions.<div class="mass-verse">"Your word is a lamp to my feet." — PSALM 119:105</div></div></div></div>
+<div class="mini" onclick="toggleSac(this)"><span>🕊️</span>Baptism<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Freed from sin, reborn as child of God.<br><b>What You Need:</b> Birth certificate, godparents.<div class="mass-verse">"Go and make disciples, baptizing them." — MATTHEW 28:19</div></div></div></div>
+<div class="mini" onclick="toggleSac(this)"><span>✝️</span>Wedding<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Man and woman joined before God.<br><b>What You Need:</b> Book 6 months before, marriage course.<div class="mass-verse">"What God has joined, let no one separate." — MARK 10:9</div></div></div></div>
+<div class="mini" onclick="toggleSac(this)"><span>🙏</span>Charity<br><small style="color:#B78A2E">TAP TO LEARN MORE</small><div class="sac-detail"><div class="sac-detail-inner"><b>Definition:</b> Love in action - feeding poor, caring for sick.<br><b>What To Expect:</b> Outreach, giving, visiting.<div class="mass-verse">"Let all that you do be done in love." — 1 CORINTHIANS 16:14</div></div></div></div>
+</div>
+</div>
+<div class="box">
+<h2>Daily Prayer</h2>
+<div class="prayer">O Lord, bless our family. Guide our steps, protect our children, and fill our home with peace. Through Christ our Lord. Amen.</div>
+<div class="prayer">Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.</div>
+</div>
+<div class="box">
+<h2>Announcements</h2>
+<p class="sub">Weekly news from the parish</p>
+<div class="ann-item"><b>Harvest Thanksgiving - Dec 14</b><p>Join us for Harvest Thanksgiving Mass at 9:00 AM.</p><div class="ann-verse">"In all things, give thanks." — 1 THESSALONIANS 5:18</div></div>
+<div class="ann-item"><b>Christmas Carol - Dec 20</b><p>An evening of carols, readings and joy. 5:00 PM in church hall.</p><div class="ann-verse">"Glory to God in the highest, and on earth peace." — LUKE 2:14</div></div>
+<div class="ann-item"><b>Christmas Day Mass - Dec 25</b><p>Christmas Mass at 8:00 AM and 10:00 AM.</p><div class="ann-verse">"For unto us a child is born." — ISAIAH 9:6</div></div>
+<div class="ann-item"><b>New Year Mass - Jan 01</b><p>Start new year with God. Mass at 8:00 AM.</p><div class="ann-verse">"The Lord bless you and keep you." — NUMBERS 6:24</div></div>
+</div>
+<div class="box">
+<h2>Church Gallery</h2>
+<p class="sub">Demonstration images - tap any pic to expand</p>
+<div class="gallery" id="gallery">
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1477672680933-0287a151330e?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=300" onclick="openModal(this)"><span class="gal-badge">DEMO</span></div>
+</div>
+</div>
+<div class="box">
+<h2>Give - Support The Parish</h2>
+<p class="sub">Global giving - works for any country</p>
+<div class="give-card"><b>Offering</b><p>Support daily parish activities, Mass, and maintenance.</p><a href="https://wa.me/2348000000000?text=Hello%20St.%20Marys%20(DEMO)%2C%20I%20want%20to%20give%20offering." target="_blank">Give Offering (Demo)</a></div>
+<div class="give-card"><b>Building Project</b><p>Support the new parish hall and building project.</p><a href="https://wa.me/2348000000000?text=Hello%20St.%20Marys%20(DEMO)%2C%20I%20want%20to%20give%20for%20building." target="_blank">Give For Building (Demo)</a></div>
+<div class="give-card"><b>Charity & Outreach</b><p>Help us feed the poor, support widows, and care for the sick.</p><a href="https://wa.me/2348000000000?text=Hello%20St.%20Marys%20(DEMO)%2C%20I%20want%20to%20give%20for%20charity." target="_blank">Give For Charity (Demo)</a></div>
+<p class="center" style="font-size:12px;opacity:.6;margin-top:12px">Demo giving - Real parish can add Card / Bank Transfer / PayPal here.<br><span class="demo-tag">DEMO - NOT REAL PAYMENT</span></p>
+</div>
+<div class="box" id="prayer">
+<h2>Request Prayer</h2>
+<p class="sub">Tell us your intention, we go pray for you</p>
+<div class="step step1">1 • SAY A PRAYER</div>
+<div class="step step2">2 • COME AS YOU ARE</div>
+<div class="step step3">3 • WE WELCOME YOU HOME</div>
+<label>Your Name</label>
+<input type="text" id="cName" placeholder="e.g. Bravo">
+<label>Phone / WhatsApp</label>
+<input type="text" id="cPhone" placeholder="e.g. 0905 195 4020">
+<label>Prayer Intention</label>
+<textarea rows="3" id="cMsg" placeholder="e.g. Pray for my family, my exams, my work"></textarea>
+<p id="errorMsg" style="color:red;font-size:13px;text-align:center;display:none">Fill name, phone and prayer.</p>
+<button class="btn-whatsapp" onclick="sendWhatsApp()">Send Prayer on WhatsApp</button>
+<button class="btn-main" onclick="sendForm()">Submit Prayer</button>
+<a class="link" href="tel:09051954020">Call Church: 0905 195 4020 (Demo)</a>
+<a class="link" href="#">UI Road, Ibadan (Demo)</a>
+<p style="margin-top:20px;font-size:11px;opacity:.4;text-align:center">ST. MARY'S CHURCH - DEMO 2026 - BUILT BY BRAVO</p>
+</div>
+<div class="footer">
+<b style="font-size:16px;color:#FFD700">ST. MARY'S CATHOLIC CHURCH</b><br>
+<span class="demo-tag">DEMONSTRATION - NOT A REAL PARISH</span><br>
+UI Road, Ibadan, Nigeria (Demo)<br>
+Mass Daily - Confession Saturday 4:30pm<br>
+<span style="color:#aaa">2026 St. Mary's Church Demo. All rights reserved.</span><br>
+<a href="portfolio.html" style="color:#FFD700">← GO BACK TO PORTFOLIO</a> • <a href="https://wa.me/2349051954020?text=Hello%20Bravo%2C%20I%20want%20a%20website%20like%20St.%20Marys" style="color:#FFD700">I WANT A WEBSITE LIKE THIS →</a>
+</div>
+</div>
+<div class="modal" id="modal" onclick="closeModal()"><button>✕ CLOSE</button><img id="modalImg" src=""></div>
+<script>
+var verses = [
+["I can do all things through Christ who strengthens me.", "PHILIPPIANS 4:13"],
+["The Lord is my shepherd; I shall not want.", "PSALM 23:1"],
+["For God so loved the world, that he gave his only Son.", "JOHN 3:16"],
+["Be still, and know that I am God.", "PSALM 46:10"],
+["The Lord is my light and my salvation; whom shall I fear?", "PSALM 27:1"],
+["Trust in the Lord with all your heart.", "PROVERBS 3:5"],
+["I will never leave you nor forsake you.", "HEBREWS 13:5"],
+["Come to me, all who are weary, and I will give you rest.", "MATTHEW 11:28"],
+["Blessed are the pure in heart, for they shall see God.", "MATTHEW 5:8"],
+["Let all that you do be done in love.", "1 CORINTHIANS 16:14"],
+["The joy of the Lord is your strength.", "NEHEMIAH 8:10"],
+["Be strong and courageous. Do not be afraid.", "JOSHUA 1:9"],
+["God is love, and whoever abides in love abides in God.", "1 JOHN 4:16"],
+["Your word is a lamp to my feet and a light to my path.", "PSALM 119:105"],
+["Peace I leave with you; my peace I give to you.", "JOHN 14:27"],
+["Rejoice in hope, be patient in tribulation, be constant in prayer.", "ROMANS 12:12"],
+["Cast all your anxieties on him, because he cares for you.", "1 PETER 5:7"],
+["The Lord bless you and keep you.", "NUMBERS 6:24"],
+["Faith, hope, and love remain. The greatest of these is love.", "1 CORINTHIANS 13:13"],
+["I am the vine; you are the branches.", "JOHN 15:5"],
+["Let your light shine before others.", "MATTHEW 5:16"],
+["The Lord is near to the brokenhearted.", "PSALM 34:18"],
+["In all things, give thanks.", "1 THESSALONIANS 5:18"],
+["God works all things together for good.", "ROMANS 8:28"],
+["Be kind to one another, tenderhearted, forgiving one another.", "EPHESIANS 4:32"],
+["Seek first the kingdom of God.", "MATTHEW 6:33"],
+["The Lord is gracious and merciful.", "PSALM 145:8"],
+["Walk by faith, not by sight.", "2 CORINTHIANS 5:7"],
+["Love your neighbour as yourself.", "MARK 12:31"],
+["Grace and peace be with you all.", "2 THESSALONIANS 3:16"]
+];
+var day = new Date().getDate();
+if (day > 30) { day = 30; }
+var v = verses[day - 1];
+document.getElementById("verseOfDay").innerHTML = '"' + v[0] + '"';
+document.getElementById("verseRef").innerHTML = "— " + v[1];
+document.getElementById("verseDay").innerHTML = "DAY " + day + " OF 30";
+document.getElementById("heroVerseText").innerHTML = '"' + v[0] + '"';
+document.getElementById("heroVerseRef").innerHTML = v[1] + " • VERSE OF THE DAY";
+function toggleMass(el) {
+var d = el.querySelector(".mass-detail");
+if (!d) return;
+d.classList.toggle("open");
+}
+function toggleSac(el) {
+var d = el.querySelector(".sac-detail");
+if (!d) return;
+d.classList.toggle("open");
+}
+function openModal(img) {
+document.getElementById("modalImg").src = img.src;
+document.getElementById("modal").classList.add("open");
+}
+function closeModal() {
+document.getElementById("modal").classList.remove("open");
+}
+function checkForm() {
+let name = document.getElementById("cName").value.trim();
+let phone = document.getElementById("cPhone").value.trim();
+let msg = document.getElementById("cMsg").value.trim();
+if (name == "" || phone == "" || msg == "") {
+document.getElementById("errorMsg").style.display = "block";
+return false;
+}
+document.getElementById("errorMsg").style.display = "none";
+return true;
+}
+function sendWhatsApp() {
+if (!checkForm()) return;
+let name = document.getElementById("cName").value;
+let phone = document.getElementById("cPhone").value;
+let msg = document.getElementById("cMsg").value;
+let text = "Hello St. Mary's Church, I am " + name + ". My phone is " + phone + ". My prayer intention: " + msg;
+window.open("https://wa.me/2349051954020?text=" + encodeURIComponent(text));
+}
+function sendForm() {
+if (!checkForm()) return;
+alert("Thank you " + document.getElementById("cName").value + "! Your prayer don enter. We go pray for you. Amen.");
+}
+var galleryStarted = false;
+function startGallery() {
+if (galleryStarted) return;
+galleryStarted = true;
+var items = document.querySelectorAll(".gal-wrap");
+items.forEach(function(item, idx) {
+setTimeout(function() { item.classList.add("dropping"); }, idx _ 700);
+});
+}
+var galObserver = new IntersectionObserver(function(entries) {
+if (entries[0].isIntersecting) { startGallery(); }
+}, {threshold: 0.15});
+galObserver.observe(document.getElementById("gallery"));
+</script>
+</body>
+</html>

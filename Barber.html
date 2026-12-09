@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Knight Cuts - Premium Barbershop | Demo</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0F0F0F;color:#fff;overflow-x:hidden}
+.pole{height:8px;background:repeating-linear-gradient(45deg,#D32F2F 0 18px,#fff 18px 36px,#111 36px 54px,#fff 54px 72px)}
+.topbar{background:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;font-size:11px;letter-spacing:1.5px;font-weight:900;text-align:center}
+.topbar span{color:#aaa}
+.topbar b{color:#FF3B30}
+.demo-top{background:#FF3B30;color:#fff;text-align:center;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.nav{padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#0F0F0F;position:sticky;top:0;z-index:99;border-bottom:2px solid #FF3B30}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px;line-height:1}
+.logo span{color:#FF3B30}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:#888;margin-top:4px}
+.nav a{margin-left:18px;text-decoration:none;color:#fff;font-size:12px;font-weight:800;letter-spacing:1px}
+.nav a:hover{color:#FF3B30}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px;max-width:1150px;margin:auto;padding:50px 20px}
+.hero-text{flex:1;min-width:300px}
+.hero-text .tag{display:inline-block;background:#FF3B30;color:#fff;font-weight:900;font-size:11px;letter-spacing:2px;padding:8px 14px}
+.hero-text h1{font-size:58px;line-height:0.95;margin:18px 0 14px;font-weight:900;text-transform:uppercase}
+.hero-text h1 span{color:#FF3B30}
+.hero-text p{color:#bbb;line-height:1.7;font-size:15px;max-width:520px}
+.hero-img{flex:1;min-width:300px;position:relative}
+.hero-img img{width:100%;height:400px;object-fit:cover;border:3px solid #FF3B30}
+.demo-badge{position:absolute;top:12px;left:12px;background:#FF3B30;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:6px 10px}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{background:#FF3B30;color:#fff;padding:16px 28px;border:none;font-weight:900;letter-spacing:1px;cursor:pointer;transition:transform 0.3s ease}
+.btn:hover{transform:scale(1.03)}
+.btn2{background:transparent;color:#fff;padding:16px 28px;border:2px solid #fff;font-weight:900;letter-spacing:1px;cursor:pointer}
+.btn2:hover{background:#fff;color:#111}
+.stats{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;font-weight:900;font-size:12px;letter-spacing:1px}
+.stats span{border-left:3px solid #FF3B30;padding-left:10px;color:#ddd}
+.section{padding:60px 20px;max-width:1150px;margin:auto}
+.section-title{font-size:38px;font-weight:900;text-transform:uppercase;margin:0}
+.section-title span{color:#FF3B30}
+.sub{color:#888;font-size:14px;margin-top:8px}
+.def{background:#161616;border-left:4px solid #FF3B30;padding:14px 16px;font-size:13px;line-height:1.7;color:#bbb;margin-top:16px}
+.price-list{margin-top:28px;background:#161616;border:1px solid #2A2A2A}
+.price-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #2A2A2A;cursor:pointer}
+.price-row:last-child{border-bottom:none}
+.price-row:hover{background:#1E1E1E}
+.price-row.open{background:#1E1E1E;border-left:4px solid #FF3B30}
+.price-row h3{margin:0;font-size:20px;text-transform:uppercase}
+.price-row p{margin:6px 0 0;color:#999;font-size:13px;line-height:1.5}
+.price-row .amt{font-size:22px;font-weight:900;color:#FF3B30;white-space:nowrap}
+.detail{max-height:0;overflow:hidden;transition:max-height 0.7s ease,opacity 0.7s ease;opacity:0;width:100%}
+.detail.open{max-height:200px;opacity:1}
+.detail p{color:#ddd;font-size:14px;line-height:1.7;margin:12px 0 0}
+.detail .quote{color:#FF3B30;font-weight:800}
+.grid2{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:28px}
+.box{width:260px;background:#161616;border:1px solid #2A2A2A;padding:22px;text-align:center}
+.box h3{margin:0 0 8px;text-transform:uppercase}
+.box p{color:#999;font-size:13px;line-height:1.6}
+.box b{color:#FF3B30;letter-spacing:1px;font-size:12px}
+.gallery{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.gal-wrap{position:relative}
+.gallery img{width:250px;height:220px;object-fit:cover;border:2px solid #2A2A2A}
+.gal-wrap span{position:absolute;top:8px;left:8px;background:#FF3B30;color:#fff;font-size:9px;font-weight:900;padding:4px 7px;letter-spacing:1px}
+.vip{background:#FF3B30;color:#fff;padding:50px 20px;text-align:center}
+.vip h2{font-size:34px;font-weight:900;text-transform:uppercase;margin:0}
+.vip p{max-width:650px;margin:12px auto;line-height:1.6}
+.vip .btn{background:#111;color:#fff}
+.booking{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;max-width:1100px;margin:auto;padding:60px 20px}
+.book-form{flex:1;min-width:300px;max-width:480px;background:#161616;border:1px solid #2A2A2A;padding:28px}
+.book-form h2{font-size:28px;font-weight:900;text-transform:uppercase;margin:0 0 8px}
+.book-form p{color:#999;font-size:14px;line-height:1.6}
+.book-form input,.book-form select{width:100%;padding:14px;margin:8px 0;background:#0F0F0F;border:1px solid #333;color:#fff;font-weight:700}
+.demo-form{background:#FF3B30;color:#fff;padding:10px;text-align:center;font-size:12px;font-weight:900;margin-bottom:12px}
+.book-info{flex:1;min-width:300px;max-width:480px}
+.book-info h3{font-size:24px;text-transform:uppercase}
+.book-info p{color:#aaa;line-height:1.7}
+.book-info .box2{background:#161616;border:1px solid #2A2A2A;padding:20px;margin-top:16px}
+.book-info .box2 b{color:#fff}
+.book-info .box2 p{margin:6px 0;color:#aaa;font-size:14px}
+.footer{background:#000;padding:28px 20px;text-align:center;font-size:11px;color:#777;letter-spacing:1px;line-height:1.8}
+.footer b{color:#fff}
+.foot-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.foot-btn{display:inline-block;padding:14px 22px;font-weight:900;font-size:12px;letter-spacing:1px;text-decoration:none}
+.foot-back{background:transparent;color:#FF3B30;border:2px solid #FF3B30}
+.foot-want{background:#FF3B30;color:#fff}
+</style>
+</head>
+<body>
+<div class="demo-top">DEMO PROJECT BY BRAVO KNIGHT • NOT A REAL BARBERSHOP • FAKE NUMBER FOR DEMO ONLY</div>
+<div class="pole"></div>
+<div class="topbar"><span><b>OPEN DAILY:</b> 8AM - 10PM • DEMO</span><span>WALK-INS WELCOME • DEMO</span><span><b>IBADAN •</b> BOOK YOUR CHAIR • DEMO</span></div>
+<div class="nav">
+<div class="logo">KNIGHT<span> CUTS</span><small>PREMIUM BARBERSHOP • DEMO</small></div>
+<div><a href="#">HOME</a><a href="#">PRICE LIST</a><a href="#">GALLERY</a><a href="#">BOOK NOW</a></div>
+</div>
+<div class="hero">
+<div class="hero-text">
+<span class="tag">CONCEPT PROJECT BY BRAVO KNIGHT • DEMO</span>
+<h1>Stay Sharp.<br><span>Stay Knight.</span></h1>
+<p>Knight Cuts is not just a haircut — it is an experience. Sharp fades, clean lines, beard sculpting, and a chair that feels like yours. Walk in ordinary, walk out sharp.</p>
+<p style="font-size:12px;color:#FF3B30;font-weight:900;margin-top:10px">DEMO BARBERSHOP - NOT A REAL SHOP. PRICES ARE FOR DEMONSTRATION.</p>
+<div class="btnrow">
+<button class="btn" onclick="goBook()">BOOK YOUR CHAIR →</button>
+<button class="btn2" onclick="goCollection()">SEE PRICE LIST</button>
+</div>
+<div class="stats"><span>10+ YEARS EXPERIENCE • DEMO</span><span>NO WAITING • BOOK AHEAD</span><span>SHARP EVERY TIME</span></div>
+</div>
+<div class="hero-img"><span class="demo-badge">DEMO IMAGE</span><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200" alt="Barbershop"></div>
+</div>
+<div class="section" id="collection" style="padding-top:20px">
+<h2 class="section-title">Price <span>List</span></h2>
+<p class="sub">Tap any cut to see what is included. No hidden charges. • Demo prices only.</p>
+<div class="def"><b>What is Knight Cuts?</b> A demonstration barbershop website. It shows how a real barbershop can take bookings, show prices, and show its work. This is not a real shop.</div>
+<div class="price-list">
+<div class="price-row" onclick="toggleCard(this)">
+<div><h3>Classic Haircut</h3><p>Clean cut, wash, and styling. For every day sharpness.</p><div class="detail"><p>Includes consultation, wash, classic cut, and styling. 30 mins.</p><p class="quote">Clean. Sharp. Classic.</p></div></div>
+<div class="amt">N5,000</div>
+</div>
+<div class="price-row" onclick="toggleCard(this)">
+<div><h3>Skin Fade</h3><p>Perfect fade, sharp line-up, and finish.</p><div class="detail"><p>Skin fade with razor line-up, wash, and hot towel finish. 45 mins. Our most booked cut.</p><p class="quote">Fade so clean, dem go ask who cut am.</p></div></div>
+<div class="amt">N7,000</div>
+</div>
+<div class="price-row" onclick="toggleCard(this)">
+<div><h3>Beard Sculpt + Cut</h3><p>Cut + beard shaping for full sharp look.</p><div class="detail"><p>Full haircut + beard shaping, hot towel, and beard oil. 60 mins.</p><p class="quote">Beard on point. Confidence on 100.</p></div></div>
+<div class="amt">N9,000</div>
+</div>
+<div class="price-row" onclick="toggleCard(this)">
+<div><h3>Knight VIP — Cut + Facial + Massage</h3><p>The full premium experience.</p><div class="detail"><p>VIP chair, haircut, facial, head massage, and drink. 90 mins. For kings only.</p><p class="quote">Sit like a king. Leave like a legend.</p></div></div>
+<div class="amt">N15,000</div>
+</div>
+</div>
+</div>
+<div class="section">
+<h2 class="section-title">Why <span>Knight Cuts?</span></h2>
+<div class="grid2">
+<div class="box"><b>01</b><h3>Sharp Barbers</h3><p>Barbers who know fades, line-ups, and style. No trial and error.</p></div>
+<div class="box"><b>02</b><h3>No Long Wait</h3><p>Book your chair ahead. Come, sit, cut, go. Your time matters.</p></div>
+<div class="box"><b>03</b><h3>Clean Tools</h3><p>Sterilized tools, fresh towels, and a clean shop. Every time.</p></div>
+<div class="box"><b>04</b><h3>Good Vibes</h3><p>Music, gist, and good energy. Knight Cuts is a community.</p></div>
+</div>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:16px">Gallery below: Demonstration images only, not real customers.</p>
+<div class="gallery">
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800" alt="Cut 1"><span>DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800" alt="Cut 2"><span>DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800" alt="Cut 3"><span>DEMO</span></div>
+<div class="gal-wrap"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800" alt="Cut 4"><span>DEMO</span></div>
+</div>
+</div>
+<div class="vip">
+<h2>Need A Cut Today?</h2>
+<p>Book your chair now and skip the queue. Walk-ins welcome, but booking is sharper. • Demo only.</p><br>
+<button class="btn" onclick="goBook()">BOOK NOW — N5,000 UP • DEMO</button>
+</div>
+<div class="booking" id="bookingSection">
+<div class="book-form">
+<h2>Book Your Chair</h2>
+<p>Pick your cut and time. We will confirm on WhatsApp.</p>
+<div class="demo-form">⚠️ DEMO FORM - FOR DEMONSTRATION ONLY<br><span style="font-weight:400">This form does not book a real chair. It is for demo only.</span></div>
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="phone" placeholder="WhatsApp Number">
+<select id="service"><option>Classic Haircut — N5,000</option><option>Skin Fade — N7,000</option><option>Beard Sculpt + Cut — N9,000</option><option>Knight VIP — N15,000</option></select>
+<input type="date" id="date">
+<button class="btn" onclick="sayHi()" style="width:100%;margin-top:8px">BOOK MY CHAIR • DEMO</button>
+<p id="msg" style="color:#FF3B30;font-weight:800"></p>
+<p id="msg2" style="color:#ddd"></p>
+<p style="font-size:11px;color:#888;text-align:center">Demo only - Your details are not saved or sent to a real barbershop.</p>
+</div>
+<div class="book-info">
+<h3>The Shop</h3>
+<p>Located in the heart of Ibadan. Clean shop, sharp barbers, and good music. Come for a cut, stay for the vibe. • Demonstration shop.</p>
+<div class="box2"><b>Opening Hours • Demo</b><p>Monday - Sunday: 8AM - 10PM • Demo</p><p>Location: Ibadan, Oyo State • Demo</p><p>Walk-ins: Welcome • Demo</p></div>
+<div class="box2"><b>Membership — Knight Club • Demo</b><p>4 cuts per month for N20,000. Save N8,000. Priority chair, free beard trim. • Demo price.</p><button class="btn" onclick="copyAcc()" style="margin-top:8px">JOIN KNIGHT CLUB • DEMO</button></div>
+</div>
+</div>
+<div class="footer">
+<p><b>KNIGHT CUTS — PREMIUM BARBERSHOP • DEMO</b></p>
+<p>CONCEPT PROJECT DESIGNED AND BUILT BY BRAVO KNIGHT FOR PORTFOLIO DEMONSTRATION</p>
+<p>DEMONSTRATION - NOT A REAL BARBERSHOP • DEMO NUMBER: +234 800 000 0000</p>
+<p>Copyright 2026 Knight Cuts Concept. All Rights Reserved. • Built by Bravo Knight</p>
+<div class="foot-btns">
+<a class="foot-btn foot-back" href="portfolio.html">← GO BACK TO PORTFOLIO</a>
+<a class="foot-btn foot-want" href="https://wa.me/2349051954020?text=Hello Bravo, I want a website like Knight Cuts">I WANT A WEBSITE LIKE THIS →</a>
+</div>
+</div>
+<div class="pole"></div>
+<script>
+function goBook(){ var el=document.getElementById("name"); if(el) el.scrollIntoView({behavior:"smooth"}); }
+function goCollection(){ var el=document.getElementById("collection"); if(el) el.scrollIntoView({behavior:"smooth"}); }
+function toggleCard(card){ var d = card.querySelector(".detail"); if(!d) return; d.classList.toggle("open"); card.classList.toggle("open"); }
+function sayHi(){ var n = document.getElementById("name").value; var p = document.getElementById("phone").value; var s = document.getElementById("service").value; if(n == "" || p == ""){ document.getElementById("msg").innerHTML = "Please enter your name and WhatsApp number."; } else { document.getElementById("msg").innerHTML = "Sharp! Thank you " + n + ". This is a demo booking for " + s + "."; document.getElementById("msg2").innerHTML = "Demo only - No real chair booked. Demo number: +234 800 000 0000"; } }
+function copyAcc(){ document.getElementById("msg").innerHTML = "Knight Club DEMO: N20,000 / month for 4 cuts. Demo only - No real membership."; }
+</script>
+</body>
+</html>

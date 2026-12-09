@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KNIGHT FIT - Train Like A Beast | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#050505;color:#fff}
+.top{background:linear-gradient(90deg,#FF2A00,#FF6A00);color:#fff;padding:8px;text-align:center;font-size:11px;font-weight:900;letter-spacing:2px}
+.demo-top{background:#111;color:#FF2A00;text-align:center;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:1px;border-bottom:1px solid #FF2A00}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(5,5,5,.95);position:sticky;top:0;border-bottom:1px solid #FF2A00;z-index:20}
+.logo{font-size:24px;font-weight:900;line-height:1;letter-spacing:1px}
+.logo span{color:#FF2A00}
+.logo small{font-size:9px;color:#888;letter-spacing:4px}
+.live{background:#1A0A0A;border:1px solid #FF2A00;color:#FF2A00;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,42,0,.6)}70%{box-shadow:0 0 0 10px rgba(255,42,0,0)}100%{box-shadow:0 0 0 0 rgba(255,42,0,0)}}
+.hero{position:relative;padding:60px 16px 40px;background:linear-gradient(rgba(0,0,0,.55),rgba(5,5,5,1)),url(https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200);background-size:cover;background-position:center;text-align:left}
+.hero small{color:#FF2A00;font-weight:900;letter-spacing:3px;font-size:11px;background:#1A0A0A;padding:6px 12px;border-radius:20px}
+.hero h1{font-size:48px;line-height:.95;margin:16px 0;text-transform:uppercase}
+.hero h1 span{color:transparent;-webkit-text-stroke:1.5px #FF2A00}
+.hero h1 b{color:#FF2A00}
+.hero p{color:#DDD;line-height:1.6;font-size:15px;max-width:540px}
+.hero-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hero-btns button{padding:14px 24px;border-radius:30px;font-weight:900;border:none;font-size:14px}
+.btn-red{background:#FF2A00;color:#fff;box-shadow:0 0 25px rgba(255,42,0,.5)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #fff!important}
+.muscle-strip{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#050505}
+.muscle-strip img{width:160px;height:110px;object-fit:cover;border-radius:14px;border:2px solid #222;filter:contrast(1.15) brightness(.9)}
+.muscle-strip img:hover{border-color:#FF2A00}
+.quote{background:#0A0A0A;border-left:4px solid #FF2A00;margin:16px;padding:16px}
+.quote p{font-size:18px;font-style:italic;line-height:1.5}
+.quote b{color:#FF2A00;font-size:11px;letter-spacing:2px}
+.dash{display:flex;gap:10px;padding:0 16px;overflow-x:auto}
+.dash-card{min-width:150px;background:linear-gradient(135deg,#1A1A1A,#0A0A0A);border:1px solid #222;padding:16px;border-radius:16px}
+.dash-card b{font-size:26px;color:#FF2A00}
+.dash-card p{font-size:11px;color:#AAA;margin-top:4px}
+.bar{height:6px;background:#222;border-radius:10px;margin-top:10px;overflow:hidden}
+.bar-fill{height:100%;background:#FF2A00;width:78%}
+.section{padding:22px 16px 4px;display:flex;justify-content:space-between;align-items:center}
+.section h2{font-size:24px;text-transform:uppercase}
+.section h2 span{color:#FF2A00}
+.section a{color:#FF2A00;font-size:12px;font-weight:900;text-decoration:none}
+.def{margin:12px 16px;background:#111;border-left:4px solid #FF2A00;padding:13px 14px;font-size:13px;line-height:1.7;color:#BBB}
+.filters{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.filters button{white-space:nowrap;background:#111;color:#fff;border:1px solid #333;padding:10px 18px;border-radius:30px;font-weight:800}
+.filters button.active{background:#FF2A00;border-color:#FF2A00;box-shadow:0 0 15px rgba(255,42,0,.4)}
+.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:10px;max-width:1150px;margin:auto}
+.card{width:175px;background:#111;border:1px solid #222;border-radius:18px;overflow:hidden;position:relative}
+.card:hover{border-color:#FF2A00;transform:translateY(-3px)}
+.card img{width:100%;height:150px;object-fit:cover;filter:contrast(1.1) brightness(.9)}
+.badge{position:absolute;top:10px;left:10px;background:#FF2A00;color:#fff;font-size:10px;font-weight:900;padding:5px 9px;border-radius:20px;z-index:2}
+.demo-badge{position:absolute;top:10px;right:10px;background:#fff;color:#FF2A00;font-size:9px;font-weight:900;padding:4px 7px;border-radius:20px;z-index:2}
+.body{padding:11px}
+.body h3{font-size:14px;line-height:1.3}
+.body p{font-size:11px;color:#AAA;line-height:1.5;margin:5px 0}
+.level{font-size:10px;font-weight:900;padding:4px 8px;border-radius:20px;display:inline-block}
+.beginner{background:#122A12;color:#7ED957}
+.intermediate{background:#2A1E00;color:#FFD100}
+.advanced{background:#2A0A0A;color:#FF2A00}
+.start{width:100%;background:#FF2A00;color:#fff;border:none;padding:11px;border-radius:25px;font-weight:900;margin-top:8px}
+.beast{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.9)),url(https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200);background-size:cover;background-position:center;padding:30px 16px;text-align:center;margin:20px 0}
+.beast h2{font-size:30px;text-transform:uppercase;line-height:1}
+.beast h2 span{color:#FF2A00}
+.beast p{color:#DDD;margin:10px auto;max-width:500px;line-height:1.6;font-size:14px}
+.muscle-bg{background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),url(https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=1200);background-size:cover;background-position:center;padding:30px 16px;text-align:center;margin:16px;border-radius:18px;border:1px solid #FF2A00}
+.muscle-bg h2{font-size:28px;text-transform:uppercase}
+.muscle-bg h2 span{color:#FF2A00}
+.muscle-bg p{color:#DDD;margin-top:8px;line-height:1.6}
+.leader{padding:0 16px}
+.leader-row{display:flex;align-items:center;gap:12px;background:#111;border:1px solid #222;padding:12px;border-radius:14px;margin-bottom:8px}
+.leader-row img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #FF2A00}
+.leader-row b{flex:1}
+.leader-row span{color:#FF2A00;font-weight:900}
+.plan{max-width:650px;margin:18px auto;background:#111;border:1px solid #FF2A00;border-radius:18px;padding:18px}
+.plan h2{font-size:20px;text-transform:uppercase}
+.plan h2 span{color:#FF2A00}
+.item{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #222;font-size:14px}
+.total{font-weight:900;text-align:right;margin-top:10px}
+.total span{color:#FF2A00}
+.join{width:100%;background:#FF2A00;color:#fff;border:none;padding:14px;border-radius:30px;font-weight:900;margin-top:12px;font-size:15px}
+.demo-form{background:#1A0A0A;border:1px solid #FF2A00;padding:10px;border-radius:10px;text-align:center;font-size:12px;font-weight:800;color:#fff;margin-bottom:12px}
+.footer{text-align:center;padding:26px 16px;background:#000;color:#888;font-size:12px;line-height:1.8}
+.footer b{color:#fff}
+.footer span{color:#FF2A00}
+.foot-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.foot-btn{display:inline-block;padding:13px 20px;font-weight:900;font-size:12px;letter-spacing:1px;text-decoration:none;border-radius:30px}
+.foot-back{background:transparent;color:#FF2A00;border:2px solid #FF2A00}
+.foot-want{background:#FF2A00;color:#fff}
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.popup-overlay.show{display:flex;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.popup{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.92)),url(https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800);background-size:cover;background-position:center;border:2px solid #FF2A00;border-radius:20px;max-width:420px;width:100%;padding:24px;text-align:center;box-shadow:0 0 50px rgba(255,42,0,.6);animation:beastIn .6s cubic-bezier(.68,-0.55,.27,1.55)}
+@keyframes beastIn{0%{transform:scale(.5) translateY(80px) rotate(-3deg);opacity:0}60%{transform:scale(1.08) translateY(-10px) rotate(1deg);opacity:1}80%{transform:scale(.98) translateY(2px)}100%{transform:scale(1) translateY(0)}}
+.popup.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-1deg)}40%{transform:translateX(10px) rotate(1deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.popup small{color:#FF2A00;font-weight:900;letter-spacing:2px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.popup h2{font-size:28px;line-height:1.1;margin:12px 0;text-transform:uppercase;animation:punch .6s .3s both}
+@keyframes punch{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.popup p{color:#DDD;line-height:1.6;font-size:15px;font-style:italic}
+.popup-btns{display:flex;gap:10px;margin-top:16px}
+.popup-btns button{flex:1;padding:13px;border-radius:30px;font-weight:900;border:none}
+.popup-train{background:#FF2A00;color:#fff;animation:glow 1.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(255,42,0,.6)}50%{box-shadow:0 0 25px rgba(255,42,0,1)}}
+.popup-close{background:#222;color:#fff}
+.fire{font-size:32px;display:block;animation:fireBounce 1s infinite}
+@keyframes fireBounce{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.2) translateY(-5px)}}
+</style>
+</head>
+<body>
+<div class="demo-top">DEMO PROJECT BY BRAVO KNIGHT • NOT A REAL GYM APP • FAKE NUMBERS FOR DEMO ONLY</div>
+<div class="top">KNIGHT FIT - BUILT FOR MEN WHO REFUSE TO BE AVERAGE • DEMO</div>
+<div class="nav"><div class="logo">KNIGHT <span>FIT</span><br><small>GYM APP PROJECT • DEMO</small></div><div class="live">● LIVE - 2,418 MEN TRAINING • DEMO</div></div>
+<div class="hero"><small>🔥 NO EXCUSES - DAY 45 STREAK • DEMO</small><h1>Train Like<br><span>A Beast.</span><br><b>Look Like<br>A King.</b></h1><p>Real workouts. Real sweat. Real results. Knight Fit turns your phone into a hardcore gym coach. No soft training. Only discipline, sweat and power.</p><p style="margin-top:10px;font-size:12px;color:#FF2A00;font-weight:900">DEMO GYM APP - NOT A REAL GYM. STATS ARE FOR DEMONSTRATION.</p><div class="hero-btns"><button class="btn-red" onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})">START TRAINING →</button><button class="btn-ghost" onclick="showPlan()">MY PLAN</button></div><p style="margin-top:14px;font-size:12px;color:#FF2A00">★★★★★ 4.9 - Rated by 12,000+ men • Demo rating</p></div>
+<div class="muscle-strip">
+<img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=400">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400">
+<img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=400">
+</div>
+<p style="text-align:center;color:#888;font-size:11px">Demonstration images only, not real members.</p>
+<div class="quote"><p>"Everybody wants to be a beast, until it is time to do what beasts do."</p><b>- KNIGHT FIT CODE #1</b></div>
+<div class="dash">
+<div class="dash-card"><b>12,450</b><p>CALORIES BURNED • DEMO</p><div class="bar"><div class="bar-fill"></div></div></div>
+<div class="dash-card"><b>45 DAYS</b><p>STREAK - BEAST MODE • DEMO</p><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+<div class="dash-card"><b>78%</b><p>MUSCLE GOAL • DEMO</p><div class="bar"><div class="bar-fill" style="width:78%"></div></div></div>
+<div class="dash-card"><b>TOP 5%</b><p>LEADERBOARD RANK • DEMO</p><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+</div>
+<div class="section" id="workouts"><h2>Today's <span>Battle</span></h2><a href="#" onclick="return false">VIEW ALL →</a></div>
+<div class="def"><b>What is Knight Fit?</b> A demonstration gym app website. It shows how a real gym app can show workouts, filter by muscle, build a plan, and motivate users. Stats and leaderboard are demo numbers.</div>
+<div class="filters">
+<button class="active" onclick="setCat('All',this)">All</button>
+<button onclick="setCat('Chest',this)">Chest</button>
+<button onclick="setCat('Arms',this)">Arms</button>
+<button onclick="setCat('Legs',this)">Legs</button>
+<button onclick="setCat('Abs',this)">Abs</button>
+<button onclick="setCat('Back',this)">Back</button>
+<button onclick="setCat('Cardio',this)">Cardio</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="beast"><h2>Discipline Beats<br><span>Motivation.</span></h2><p>Motivation fades. Discipline stays. When you feel like quitting, remember why you started. Sweat now, shine forever.</p><button class="btn-red" style="padding:13px 24px;border:none;border-radius:30px;font-weight:900;background:#FF2A00;color:#fff" onclick="document.getElementById('workouts').scrollIntoView({behavior:'smooth'})">TRAIN NOW • DEMO</button></div>
+<div class="muscle-bg"><h2>Built By <span>Sweat.</span><br>Not By Excuses.</h2><p>Every muscle you see was built in silence. No shortcuts. No complaints. Just work. Your body is your proof.</p></div>
+<div class="section"><h2>Top <span>Beasts</span> • Demo</h2><a href="#" onclick="return false">LEADERBOARD →</a></div>
+<div class="leader">
+<div class="leader-row"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=200"><b>1. Dre - Ibadan • DEMO <br><small style="color:#888">128 Workouts • Demo</small></b><span>🔥 9,850 pts</span></div>
+<div class="leader-row"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200"><b>2. Knight - Lagos • DEMO <br><small style="color:#888">115 Workouts • Demo</small></b><span>🔥 9,200 pts</span></div>
+<div class="leader-row"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200"><b>3. Tobi - Abuja • DEMO <br><small style="color:#888">102 Workouts • Demo</small></b><span>🔥 8,750 pts</span></div>
+</div>
+<div class="plan" id="planBox"><h2>My Training <span>Plan</span> • Demo</h2>
+<div class="demo-form">⚠️ DEMO PLAN - FOR DEMONSTRATION ONLY<br><span style="font-weight:400">This plan does not book a real trainer. It is for demo only.</span></div>
+<div id="planItems"><p style="color:#888">No workout added yet. Add workouts above. No excuses.</p></div><p class="total">TOTAL TIME: <span id="total">0 mins</span></p><button class="join" onclick="join()">START MY PLAN ON WHATSAPP • DEMO</button></div>
+<div class="footer"><b>KNIGHT <span>FIT</span> • DEMO</b><br>Just a demo project built for practice - not a client job, not a real gym app.<br>Built to show what a real men's gym app could look like.<br>DEMONSTRATION - NOT A REAL GYM • DEMO NUMBERS ONLY<br>Built by Bravo Knight - Ibadan | WhatsApp +234 905 195 4020 | Instagram @bravoknight.dev<br>Copyright 2026 Bravo Knight. All Rights Reserved.
+<div class="foot-btns">
+<a class="foot-btn foot-back" href="portfolio.html">← GO BACK TO PORTFOLIO</a>
+<a class="foot-btn foot-want" href="https://wa.me/2349051954020?text=Hello Bravo, I want a website like Knight Fit">I WANT A WEBSITE LIKE THIS →</a>
+</div>
+</div>
+<div class="popup-overlay" id="popup">
+<div class="popup" id="popupCard">
+<span class="fire">🔥💪🔥</span>
+<small>⚠️ KNIGHT FIT IS WATCHING YOU • DEMO</small>
+<h2 id="popupTitle">Don't You Dare<br><span>Back Off.</span></h2>
+<p id="popupText">You asked for a beast body, so why are you backing out now?</p>
+<div class="popup-btns"><button class="popup-train" onclick="closePopupAndTrain()">TRAIN NOW 💪</button><button class="popup-close" onclick="closePopup()">Later</button></div>
+</div>
+</div>
+<script>
+let workouts=[
+{id:1,name:"Beast Chest Day",cat:"Chest",time:45,level:"ADVANCED",desc:"Bench, push-ups, flys. Build a chest that commands respect.",img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",badge:"BEAST"},
+{id:2,name:"Bigger Arms - Biceps & Triceps",cat:"Arms",time:35,level:"INTERMEDIATE",desc:"Curls, dips, hammer curls. Arms that fill the shirt.",img:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",badge:"POPULAR"},
+{id:3,name:"Leg Day - No Mercy",cat:"Legs",time:50,level:"ADVANCED",desc:"Squats, lunges, leg press. Real men never skip leg day.",img:"https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600",badge:"HARDCORE"},
+{id:4,name:"6-Pack Abs Destroyer",cat:"Abs",time:20,level:"BEGINNER",desc:"Crunches, planks, leg raises. Carve your abs like stone.",img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600",badge:""},
+{id:5,name:"Back Attack - Wide Back",cat:"Back",time:40,level:"INTERMEDIATE",desc:"Pull-ups, rows, deadlift. Build a V-shape back.",img:"https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600",badge:""},
+{id:6,name:"Full Body Sweat - HIIT",cat:"Cardio",time:30,level:"ADVANCED",desc:"Burpees, mountain climbers, jump squats. Burn fat fast.",img:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600",badge:"FAT BURN"},
+{id:7,name:"Shoulder Boulder Builder",cat:"Arms",time:35,level:"INTERMEDIATE",desc:"Shoulder press, lateral raises. Boulder shoulders.",img:"https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600",badge:""},
+{id:8,name:"Morning Cardio - Run & Sweat",cat:"Cardio",time:25,level:"BEGINNER",desc:"Running, skipping, sprint intervals. Wake up your body.",img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600",badge:""},
+{id:9,name:"Chest & Triceps - Push Day",cat:"Chest",time:48,level:"ADVANCED",desc:"Heavy bench + close grip. Push day for real men.",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600",badge:"BEAST"},
+{id:10,name:"Deadlift King - Strength",cat:"Back",time:55,level:"ADVANCED",desc:"Deadlift, rows, traps. Lift heavy, live strong.",img:"https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600",badge:"KING"}
+];
+let currentCat="All";
+let plan=[];
+function setCat(c,btn){currentCat=c;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();resetIdle();}
+function render(){ let list=workouts.filter(w=>currentCat==="All"||w.cat===currentCat); let html=""; list.forEach(w=>{ let cls=w.level==="BEGINNER"?"beginner":w.level==="INTERMEDIATE"?"intermediate":"advanced"; html+='<div class="card">'+(w.badge?'<span class="badge">'+w.badge+'</span>':'')+'<span class="demo-badge">DEMO</span><img src="'+w.img+'"><div class="body"><span class="level '+cls+'">'+w.level+'</span><h3 style="margin-top:6px">'+w.name+'</h3><p>'+w.desc+'</p><p style="color:#FF2A00;font-weight:900">'+w.time+' MINS | '+w.cat.toUpperCase()+'</p><button class="start" onclick="addToPlan('+w.id+')">ADD TO PLAN +</button></div></div>'; }); document.getElementById("grid").innerHTML=html; }
+function addToPlan(id){ let w=workouts.find(x=>x.id===id); plan.push(w); alert(w.name+" added! Let's work! No excuses! (Demo)"); renderPlan();resetIdle(); }
+function renderPlan(){ if(plan.length===0){document.getElementById("planItems").innerHTML='<p style="color:#888">No workout added yet. Add workouts above. No excuses.</p>';document.getElementById("total").innerText="0 mins";return;} let h=""; let total=0; plan.forEach(i=>{total+=i.time;h+='<div class="item"><span>'+i.name+' • Demo</span><b>'+i.time+' mins</b></div>';}); document.getElementById("planItems").innerHTML=h; document.getElementById("total").innerText=total+" mins"; }
+function showPlan(){document.getElementById("planBox").scrollIntoView({behavior:"smooth"});resetIdle();}
+function join(){ if(plan.length===0){alert("Add a workout first. No excuses!");return;} let total=plan.reduce((s,i)=>s+i.time,0); let msg="Hello Bravo Knight, I want to start my Knight Fit plan (DEMO): "+plan.map(i=>i.name).join(", ")+" Total Time: "+total+" mins"; window.open("https://wa.me/2349051954020?text="+encodeURIComponent(msg),"_blank"); }
+let quotes=[
+{title:"Don't You Dare<br><span>Back Off.</span>",text:"You asked for a beast body, so why are you backing out now?"},
+{title:"You Wanted<br><span>To Be A Beast.</span>",text:"So why are you still sitting down? Beasts don't rest. Beasts train."},
+{title:"No Excuses.<br><span>Only Sweat.</span>",text:"Your dream body will not build itself. Get up and earn it."},
+{title:"Pain Is Temporary.<br><span>Regret Is Forever.</span>",text:"You will forget the pain, but you will never forget giving up."},
+{title:"Still Here?<br><span>Good.</span>",text:"That means you still want it. Now go and prove it. Train now."}
+];
+let quoteIndex=0;
+let idleTimer;
+function showPopup(){ let q=quotes[quoteIndex%quotes.length]; quoteIndex++; document.getElementById("popupTitle").innerHTML=q.title; document.getElementById("popupText").innerText=q.text; let overlay=document.getElementById("popup"); let card=document.getElementById("popupCard"); overlay.classList.add("show"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); if(navigator.vibrate) navigator.vibrate([100,50,100]); }
+function closePopup(){document.getElementById("popup").classList.remove("show");resetIdle();}
+function closePopupAndTrain(){document.getElementById("popup").classList.remove("show");document.getElementById("workouts").scrollIntoView({behavior:"smooth"});resetIdle();}
+function resetIdle(){ clearTimeout(idleTimer); idleTimer=setTimeout(showPopup,8000); }
+["touchstart","click","scroll","mousemove","keydown"].forEach(ev=>{ document.addEventListener(ev,resetIdle,{passive:true}); });
+document.getElementById("popup").addEventListener("click",function(e){if(e.target.id==="popup") closePopup();});
+resetIdle(); render();
+</script>
+</body>
+</html>
